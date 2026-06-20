@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>D E V I N E — The Brand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Audiowide&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent: #ffd9e2; /* pastel pink */
+      --accent-2: #e0f7ff; /* pastel blue */
+      --card: rgba(255,255,255,0.9);
+      --glass: rgba(255,255,255,0.12);
+      --text: #222;
+      --muted: #5b5b5b;
+      --radius: 14px;
+      --nav-height: 72px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background: url('bg3.jpg') center/cover no-repeat fixed;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      position:relative;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    /* dim overlay for readability */
+    body::before{
+      content:'';position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.25));z-index:0;pointer-events:none;
+    }
+
+    /* NAVBAR */
+    nav{
+      position:fixed;top:0;left:0;right:0;height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;z-index:30;background:linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));backdrop-filter: blur(6px);box-shadow:0 6px 18px rgba(0,0,0,0.18);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:white}
+    .brand-logo{width:36px;height:36px;background:var(--card);border-radius:50%;display:block;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,0.18)}
+    .navlinks{display:flex;gap:14px;align-items:center}
+    .navlinks a{color:white;text-decoration:none;padding:8px 12px;border-radius:10px;transition:background .18s, transform .15s;font-weight:600}
+    .navlinks a:hover{background:rgba(255,255,255,0.06);transform:translateY(-2px)}
+
+    /* search bar */
+    .search-container{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border-radius:10px;padding:8px 12px;backdrop-filter:blur(4px);transition:background .2s, box-shadow .2s}
+    .search-container:focus-within{background:rgba(255,255,255,0.18);box-shadow:0 0 16px rgba(255,255,255,0.2)}
+    .search-icon{width:18px;height:18px;color:rgba(255,255,255,0.7);flex-shrink:0}
+    .search-input{background:transparent;border:none;color:white;font-family:inherit;font-size:14px;outline:none;width:180px}
+    .search-input::placeholder{color:rgba(255,255,255,0.6)}
+
+    /* cart icon */
+    .cart-btn{position:relative;display:flex;align-items:center;gap:8px;background:transparent;border:0;color:white;font-weight:700;cursor:pointer}
+    .cart-btn .badge{position:absolute;top:-6px;right:-6px;background:#ff6b81;color:white;border-radius:999px;padding:3px 7px;font-size:12px;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+
+    main{position:relative;z-index:2;padding-top:var(--nav-height);}
+    section{padding:60px 20px;max-width:1200px;margin:0 auto}
+
+    /* Hero */
+    .hero{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:64px 20px}
+    .hero h1{margin:0;font-family:'Audiowide', cursive;font-size:44px;color:white;letter-spacing:0.2px}
+    .hero p{color:rgba(255,255,255,0.9);max-width:680px}
+    .cta{display:inline-block;background:var(--accent);color:var(--text);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+
+    /* Shop grid */
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:0 8px 30px rgba(8,8,8,0.12);display:flex;flex-direction:column;gap:10px}
+    .card img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+    .card h3{margin:0;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .add-btn{background:#8fd3c7;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+    .buy-btn{background:#ff6b81;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;color:white;font-weight:700}
+    /* size selector */
+    .size-selector{display:flex;gap:8px;margin-top:8px}
+    .size-btn{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+    .size-btn.active{background:var(--accent);border-color:transparent}
+    .display-price{font-weight:800}
+
+    /* Cart sidebar */
+    .cart-sidebar{position:fixed;right:18px;top:var(--nav-height);width:340px;max-width:92vw;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.95));border-radius:12px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,0.3);transform:translateX(112%);transition:transform .28s;z-index:100}
+    .cart-sidebar.open{transform:translateX(0)}
+    .cart-sidebar h4{margin:6px 0 12px 0}
+    .cart-item{display:flex;gap:8px;align-items:center;padding:8px;border-radius:10px}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+    .cart-item .meta{flex:1}
+    .cart-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .checkout{background:#ff6b81;color:white;padding:10px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:800}
+
+    /* Advertisement video carousel */
+    .video-carousel{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));padding:12px}
+    .video-track{display:flex;gap:10px;transition:transform .45s ease}
+    .video-card{min-width:100%;flex:0 0 100%;border-radius:10px;overflow:hidden}
+    .video-card video{width:100%;height:360px;object-fit:cover;border-radius:10px;background:var(--muted)}
+    .carousel-controls{position:absolute;top:50%;left:8px;right:8px;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+    .carousel-controls button{pointer-events:all;background:rgba(255,255,255,0.85);border:0;padding:8px 10px;border-radius:999px;cursor:pointer}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .contact-card{background:var(--card);padding:16px;border-radius:12px}
+    .contact-card h3{margin-top:0}
+    form .field{display:flex;flex-direction:column;margin-bottom:12px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+    button[type=submit]{background:var(--accent-2);border:0;padding:10px;border-radius:10px;cursor:pointer;font-weight:700}
+
+    footer{padding:18px;text-align:center;color:rgba(255,255,255,0.9)}
+
+    /* Responsive */
+    @media (max-width:1000px){.products-grid{grid-template-columns:repeat(2,1fr)} .hero h1{font-size:34px}}
+    @media (max-width:600px){
+      nav{padding:10px;flex-wrap:wrap;justify-content:space-between;gap:8px;height:auto;min-height:var(--nav-height)}
+      .navlinks{display:flex;overflow-x:auto;width:100%;order:6;padding:4px 0;margin-top:4px;-webkit-overflow-scrolling:touch;gap:10px}
+      .navlinks::-webkit-scrollbar { display:none; }
+      .navlinks a{white-space:nowrap;font-size:13px;padding:6px 10px}
+      .brand{font-size:16px}
+      .search-input{width:110px}
+      .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .card{padding:10px}
+      .card img{height:160px;max-height:none}
+      .contact-grid{grid-template-columns:1fr}
+      /* make videos scale nicely on tall/short screens */
+      .video-card video{width:100%;height:auto;max-height:260px;object-fit:cover}
+      /* hide decorative poster on small screens */
+      .poster-container{display:none}
+      /* cart becomes bottom sheet on mobile for better UX */
+      .cart-sidebar{left:8px;right:8px;top:auto;bottom:12px;width:calc(100% - 16px);max-width:none;height:auto;transform:translateY(120%);transition:transform .28s;}
+      .cart-sidebar.open{transform:translateY(0)}
+      /* make product action buttons stack and be easier to tap */
+      .price-row{flex-direction:column;align-items:stretch;gap:8px}
+      .price-row > div{width:100%}
+      .price-row .add-btn, .price-row .buy-btn{width:100%;padding:10px;font-size:14px}
+      .display-price{font-size:14px}
+      .size-btn{padding:4px 6px;font-size:12px}
+      /* larger carousel controls on touch devices */
+      .carousel-controls button{padding:12px 14px;font-size:18px}
+    }
+
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">
+      <img src="devine.jpg" alt="Devine logo" class="brand-logo" />
+      <div style="color:white">D E V I N E</div>
+    </div>
+    <div class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#advertisement">Advertisement</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="search-container">
+      <svg class="search-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <input class="search-input" type="text" placeholder="Search products..." id="searchInput" aria-label="Search products">
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+        🛒 <span style="color:white;margin-left:6px">Cart</span>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>Welcome to D E V I N E</h1>
+      <p>Every note, every blend, every bottle is crafted to express emotion, identity, and elegance. We create scents that don’t just smell beautiful, but feel unforgettable ✨</p>
+      <a class="cta" href="#shop">Shop Now</a>
+    </section>
+
+    <section id="shop">
+      <h2 style="color:white">Shop</h2>
+      <div class="products-grid" id="productsGrid">
+        <!-- product cards inserted by JS -->
+      </div>
+    </section>
+
+    <section id="about" style="background:linear-gradient(135deg, rgba(255,217,226,0.15), rgba(224,247,255,0.15));border-radius:var(--radius);padding:40px">
+      <h2 style="color:white;margin-top:0">About Us</h2>
+      <div style="color:rgba(255,255,255,0.95);line-height:1.8;max-width:900px;font-size:15px">
+        <p>D E V I N E is a perfume brand crafted with passion, precision, and a love for timeless elegance.</p>
+        
+        <p>Every fragrance we create is designed to tell a story—one that reflects personality, confidence, and the beauty of individuality.</p>
+        
+        <p>Inspired by purity and sophistication, our scents blend premium ingredients to deliver long-lasting impressions that stay with you throughout the day.</p>
+        
+        <p>At D E V I N E, we believe fragrance is more than just a scent</p>
+        
+        <p>it's an experience, a signature, a memory. Our mission is to bring luxury into everyday life with perfumes that feel divine, smell unforgettable, and express who you truly are.</p>
+      </div>
+    </section>
+
+    <section id="advertisement">
+      <h2 style="color:white">Advertisement</h2>
+      <div class="video-carousel" id="videoCarousel">
+        <div class="video-track" id="videoTrack">
+          <!-- videos inserted by JS -->
+          <div class="video-card">
+            <video src="vids.mp4" playsinline muted loop preload="metadata"></video>
+          </div>
+          <div class="video-card">
+            <video src="vids2.mp4" playsinline muted loop preload="metadata"></video>
+          </div>
+          <div class="video-card">
+            <video src="vids3.mp4" playsinline muted loop preload="metadata"></video>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button id="prevBtn" aria-label="Previous">◀</button>
+          <button id="nextBtn" aria-label="Next">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 style="color:white">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Get in Touch</h3>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#ff6b81">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <strong>Address</strong>
+                <p style="margin:4px 0 0 0;color:var(--muted)">Dhaka, Bangladesh</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#ff6b81">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <div>
+                <strong>Phone</strong>
+                <p style="margin:4px 0 0 0"><a href="tel:+8801572919042" style="color:var(--muted);text-decoration:none;transition:color .2s">+8801572919042</a></p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#ff6b81">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <div>
+                <strong>Email</strong>
+                <p style="margin:4px 0 0 0"><a href="mailto:devinebd.shop@gmail.com" style="color:var(--muted);text-decoration:none;transition:color .2s">devinebd.shop@gmail.com</a></p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color:#25D366">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a6.963 6.963 0 0 0-6.958 6.97c0 1.466.262 2.88.755 4.219l1.16 2.129-1.53 4.602 4.752-1.246 2.051 1.217h.005c1.93 0 3.718-.779 5.031-2.09 1.314-1.312 2.044-3.054 2.044-4.947 0-3.872-3.158-7.019-7.051-7.019zm5.186 10.653c-.24.678-.923 1.138-1.714 1.138-.15 0-.301-.012-.447-.038l-1.619-.424-1.577.826-.033.017c-.721.377-1.556.581-2.405.581-2.242 0-4.134-1.869-4.134-4.162 0-2.293 1.892-4.161 4.134-4.161 2.242 0 4.134 1.869 4.134 4.161 0 .424-.063.833-.184 1.222.661.288 1.279.779 1.514 1.518.119.368.181.749.181 1.132 0 .384-.062.765-.181 1.133"/>
+              </svg>
+              <div>
+                <strong>WhatsApp</strong>
+                <p style="margin:4px 0 0 0"><a href="https://wa.me/01572919042" style="color:var(--muted);text-decoration:none;transition:color .2s" target="_blank">D E V I N E</a></p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color:#1877F2">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              <div>
+                <strong>Facebook</strong>
+                <p style="margin:4px 0 0 0"><a href="https://www.facebook.com/devine22" style="color:var(--muted);text-decoration:none;transition:color .2s" target="_blank">D E V I N E</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3>Send us a message</h3>
+          <form id="contactForm">
+            <div class="field"><label for="cemail">Your Name</label><input id="cemail" type="email" required /></div>
+            <div class="field"><label for="cmessage">Message</label><textarea id="cmessage" rows="4" required></textarea></div>
+            <div style="display:flex;gap:10px">
+              <button type="submit">Send Email</button>
+              <button type="button" id="sendWA">Send WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="cart-sidebar" id="cartSidebar" aria-hidden="true">
+    <h4>Your Cart</h4>
+    <div id="cartItemsList" style="max-height:420px;overflow:auto;padding-right:6px"></div>
+    <div class="cart-footer">
+      <div style="font-weight:800">Total: <span id="cartTotal">৳0</span></div>
+      <button class="checkout" id="checkoutBtn">Buy Now</button>
+    </div>
+  </aside>
+
+  <footer>
+    © 2025  D E V I N E starts here. Stay Tuned with us.
+  </footer>
+
+  <script>
+  // ---- Data for products: images a.jpg ... m.jpg (13 products) ----
+  const products = [
+    {id:'a',img:'a.jpg',title:'Fluffy Plush Toy',desc:'Soft and cuddly toy for small pets.',price:250,
+      sizePrices: { '10ml': 250, '15ml': 375, '30ml': 625 }
+    },
+    {id:'b',img:'b.jpg',title:'Natural Treats Pack',desc:'Healthy chew treats for dogs.',price:420,
+      sizePrices: { '10ml': 420, '15ml': 630, '30ml': 1050 }
+    },
+    {id:'c',img:'c.jpg',title:'Cat Scratcher',desc:'Durable cardboard scratcher to keep claws happy.',price:680,
+      sizePrices: { '10ml': 680, '15ml': 1020, '30ml': 1700 }
+    },
+    {id:'d',img:'d.jpg',title:'Pet Shampoo',desc:'Gentle soap-free shampoo for shiny coats.',price:320,
+      sizePrices: { '10ml': 320, '15ml': 480, '30ml': 800 }
+    },
+    {id:'e',img:'e.jpg',title:'Collar & Leash Set',desc:'Adjustable collar with matching leash.',price:550,
+      sizePrices: { '10ml': 550, '15ml': 825, '30ml': 1375 }
+    },
+    {id:'f',img:'f.jpg',title:'Automatic Feeder',desc:'Scheduled feeder to keep meals regular.',price:4200,
+      sizePrices: { '10ml': 4200, '15ml': 6300, '30ml': 10500 }
+    },
+    {id:'g',img:'g.jpg',title:'Bird Mirror Toy',desc:'Stimulating mirror for pet birds.',price:310,
+      sizePrices: { '10ml': 310, '15ml': 465, '30ml': 775 }
+    },
+    {id:'h',img:'h.jpg',title:'Aquarium Plants',desc:'Safe live-style plants for aquariums.',price:720,
+      sizePrices: { '10ml': 720, '15ml': 1080, '30ml': 1800 }
+    }
+  ];
+
+  // build product cards
+  const grid = document.getElementById('productsGrid');
+  products.forEach(p=>{
+    const card = document.createElement('div'); card.className='card';
+    // build size selector if product defines size prices
+    let sizeHtml = '';
+    let displayPrice = p.price;
+    if(p.sizePrices){
+      const sizes = Object.keys(p.sizePrices);
+      // default to first size
+      const defaultSize = sizes[0];
+      displayPrice = p.sizePrices[defaultSize];
+      sizeHtml = '<div class="size-selector">' + sizes.map(s=>`<button class="size-btn" data-size="${s}">${s}</button>`).join('') + '</div>';
+    }
+
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.title}" loading="lazy"/>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="price-row">
+        <div class="display-price">৳${displayPrice}</div>
+        <div style="display:flex;gap:8px;align-items:stretch;width:100%;">
+          <button class="add-btn" data-id="${p.id}" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 4px;font-size:clamp(11px, 3.5vw, 13px);line-height:1.2;">Add to Cart</button>
+          <button class="buy-btn" data-id="${p.id}" aria-label="Buy now" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 4px;font-size:clamp(11px, 3.5vw, 13px);line-height:1.2;">Buy Now</button>
+        </div>
+      </div>
+      ${sizeHtml}
+    `;
+    grid.appendChild(card);
+    // mark first size active if present
+    if(p.sizePrices){
+      const btn = card.querySelector('.size-btn'); if(btn) btn.classList.add('active');
+    }
+  });
+
+  // CART logic
+  const cart = JSON.parse(localStorage.getItem('replica_cart')||'{}');
+  function saveCart(){ localStorage.setItem('replica_cart', JSON.stringify(cart)); }
+  function updateCartCount(){
+    const count = Object.values(cart).reduce((s,i)=>s+i.qty,0);
+    document.getElementById('cartCount').textContent = count;
+  }
+  function renderCart(){
+    const list = document.getElementById('cartItemsList'); list.innerHTML='';
+    let total = 0;
+    for(const [key,item] of Object.entries(cart)){
+      // key may be composite like "id::size" when size selected
+      let id = key; let size = null;
+      if(key.includes('::')){ [id,size] = key.split('::'); }
+      const prod = products.find(p=>p.id===id);
+      if(!prod) continue;
+      const unitPrice = (size && prod.sizePrices && prod.sizePrices[size]) ? prod.sizePrices[size] : prod.price;
+      const title = size ? `${prod.title} (${size})` : prod.title;
+      const div = document.createElement('div'); div.className='cart-item';
+      div.innerHTML = `
+        <img src="${prod.img}" alt="${prod.title}"/>
+        <div class="meta">
+          <div style="font-weight:700">${title}</div>
+          <div style="color:var(--muted)">৳${unitPrice} × ${item.qty}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button data-action="inc" data-id="${key}" style="border-radius:8px;padding:6px">+</button>
+          <button data-action="dec" data-id="${key}" style="border-radius:8px;padding:6px">−</button>
+        </div>`;
+      list.appendChild(div);
+      total += unitPrice * item.qty;
+    }
+    document.getElementById('cartTotal').textContent = '৳' + total;
+    updateCartCount();
+  }
+
+  // init
+  renderCart();
+
+  // SEARCH functionality
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', (e)=>{
+    const query = e.target.value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card=>{
+      const title = card.querySelector('h3').textContent.toLowerCase();
+      const desc = card.querySelector('p').textContent.toLowerCase();
+      const match = title.includes(query) || desc.includes(query);
+      card.style.display = query === '' || match ? 'flex' : 'none';
+    });
+    // show a message if no results
+    const visibleCards = Array.from(cards).filter(c=>c.style.display !== 'none').length;
+    const grid = document.getElementById('productsGrid');
+    let noResults = grid.querySelector('.no-results');
+    if(visibleCards === 0 && query !== ''){
+      if(!noResults){
+        noResults = document.createElement('div');
+        noResults.className = 'no-results';
+        noResults.textContent = 'No products found';
+        noResults.style.cssText = 'grid-column:1/-1;text-align:center;padding:40px 20px;color:rgba(255,255,255,0.7);font-size:18px';
+        grid.appendChild(noResults);
+      }
+    } else if(noResults){
+      noResults.remove();
+    }
+  });
+
+  document.body.addEventListener('click', (e)=>{
+    // size selection buttons
+    if(e.target.matches('.size-btn')){
+      const btn = e.target; const card = btn.closest('.card');
+      if(!card) return;
+      card.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      // update price display
+      const pid = card.querySelector('.add-btn')?.dataset.id;
+      if(pid){
+        const prod = products.find(p=>p.id===pid);
+        if(prod && prod.sizePrices){
+          const price = prod.sizePrices[btn.dataset.size];
+          const priceEl = card.querySelector('.display-price'); if(priceEl) priceEl.textContent = '৳' + price;
+        }
+      }
+      return;
+    }
+
+    // Add to cart (supports size if selected)
+    if(e.target.matches('.add-btn')){
+      const id = e.target.dataset.id;
+      const card = e.target.closest('.card');
+      const sizeBtn = card ? card.querySelector('.size-btn.active') : null;
+      const size = sizeBtn ? sizeBtn.dataset.size : null;
+      const key = size ? `${id}::${size}` : id;
+      cart[key] = cart[key] || {qty:0}; cart[key].qty += 1; saveCart(); renderCart();
+      // small visual feedback
+      e.target.textContent='Added ✓'; setTimeout(()=>e.target.textContent='Add to Cart',900);
+      return;
+    }
+
+    // Buy now for single product (uses selected size if present)
+    if(e.target.matches('.buy-btn')){
+      const id = e.target.dataset.id;
+      const card = e.target.closest('.card');
+      const sizeBtn = card ? card.querySelector('.size-btn.active') : null;
+      const size = sizeBtn ? sizeBtn.dataset.size : null;
+      const prod = products.find(p=>p.id===id);
+      if(prod){
+        const unitPrice = (size && prod.sizePrices && prod.sizePrices[size]) ? prod.sizePrices[size] : prod.price;
+        const msg = `I want to buy: ${prod.title}${size? ' ('+size+')':''} - ৳${unitPrice} x1. Please confirm payment & delivery details.`;
+        const phone = (typeof waPhone !== 'undefined') ? String(waPhone).replace(/\D/g,'') : '8801572919042';
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+      }
+      return;
+    }
+
+    // cart item increment/decrement (data-id may be composite key)
+    if(e.target.closest('[data-action]')){
+      const el = e.target.closest('[data-action]'); const idKey = el.dataset.id; const a = el.dataset.action;
+      if(!cart[idKey]) return;
+      if(a==='inc'){ cart[idKey].qty++; }
+      if(a==='dec'){ cart[idKey].qty--; if(cart[idKey].qty<=0) delete cart[idKey]; }
+      saveCart(); renderCart();
+      return;
+    }
+  });
+
+  // sidebar toggle
+  const cartSidebar = document.getElementById('cartSidebar');
+  const cartToggle = document.getElementById('cartToggle');
+  cartToggle.addEventListener('click', ()=>{ cartSidebar.classList.toggle('open'); cartSidebar.setAttribute('aria-hidden', !cartSidebar.classList.contains('open')) });
+
+  // checkout behaviour: open WhatsApp with order summary (Buy Now)
+  document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+    const entries = Object.entries(cart);
+    const items = entries.map(([key,item])=>{
+      let id = key; let size = null;
+      if(key.includes('::')) [id,size] = key.split('::');
+      const p = products.find(x=>x.id===id);
+      const unitPrice = (size && p && p.sizePrices && p.sizePrices[size]) ? p.sizePrices[size] : (p ? p.price : 0);
+      const title = p ? (size ? `${p.title} (${size})` : p.title) : id;
+      return `${title} x${item.qty} — ৳${unitPrice*item.qty}`;
+    });
+    if(items.length===0){ alert('Your cart is empty.'); return; }
+    const total = entries.reduce((s,[key,item])=>{
+      let id = key; let size = null; if(key.includes('::')) [id,size] = key.split('::');
+      const p = products.find(x=>x.id===id);
+      const unit = (size && p && p.sizePrices && p.sizePrices[size]) ? p.sizePrices[size] : (p ? p.price : 0);
+      return s + unit * item.qty;
+    },0);
+    const bodyText = 'Order summary:\n' + items.join('\n') + '\n\nTotal: ৳' + total + '\n\nPlease confirm payment & delivery details.';
+    const phone = (typeof waPhone !== 'undefined') ? String(waPhone).replace(/\D/g,'') : '8801572919042';
+    const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(bodyText)}`;
+    // open WhatsApp in new tab
+    window.open(waUrl, '_blank');
+    // close cart for clarity
+    cartSidebar.classList.remove('open');
+  });
+
+  // NAV smooth scrolling
+  document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{ e.preventDefault(); const t=document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}) });
+  });
+
+  // WhatsApp link (open chat to shop number)
+  const waPhone='+8801572919042'; // without +
+  document.getElementById('sendWA').addEventListener('click', ()=>{
+    const email = document.getElementById('cemail').value || '';
+    const msg = document.getElementById('cmessage').value || '';
+    const waText = encodeURIComponent(`Message from ${email}\n\n${msg}`);
+    window.open(`https://wa.me/${waPhone}?text=${waText}`, '_blank');
+  });
+
+  // Contact form submit -> mailto
+  document.getElementById('contactForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const email = document.getElementById('cemail').value;
+    const msg = document.getElementById('cmessage').value;
+    const body = encodeURIComponent(`Email: ${email}\n\n${msg}`);
+    window.location.href = `mailto:contact@replicaandrepo.com?subject=Message%20from%20website&body=${body}`;
+  });
+
+  // VIDEO carousel
+  const track = document.getElementById('videoTrack');
+  let currentIndex=0;
+  const videos = Array.from(document.querySelectorAll('.video-card video'));
+  function showIndex(idx){
+    currentIndex = (idx + videos.length) % videos.length;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    // pause others
+    videos.forEach((v,i)=>{ if(i===currentIndex){ v.play().catch(()=>{}); } else { v.pause(); v.currentTime=0; } });
+  }
+  document.getElementById('prevBtn').addEventListener('click', ()=>showIndex(currentIndex-1));
+  document.getElementById('nextBtn').addEventListener('click', ()=>showIndex(currentIndex+1));
+  // autoplay interval
+  let carouselTimer = setInterval(()=> showIndex(currentIndex+1), 5000);
+  // pause on hover
+  document.getElementById('videoCarousel').addEventListener('mouseover', ()=>clearInterval(carouselTimer));
+  document.getElementById('videoCarousel').addEventListener('mouseout', ()=>{ clearInterval(carouselTimer); carouselTimer = setInterval(()=> showIndex(currentIndex+1), 5000); });
+  // touch swipe
+  let startX=0; let isTouching=false;
+  const carouselEl = document.getElementById('videoCarousel');
+  carouselEl.addEventListener('touchstart', e=>{ isTouching=true; startX = e.touches[0].clientX; clearInterval(carouselTimer); });
+  carouselEl.addEventListener('touchmove', e=>{ if(!isTouching) return; const dx = e.touches[0].clientX - startX; track.style.transform = `translateX(calc(-${currentIndex * 100}% + ${dx}px))`; });
+  carouselEl.addEventListener('touchend', e=>{ isTouching=false; const dx = (e.changedTouches[0].clientX - startX); if(dx>60) showIndex(currentIndex-1); else if(dx<-60) showIndex(currentIndex+1); else showIndex(currentIndex); carouselTimer = setInterval(()=> showIndex(currentIndex+1), 5000); });
+
+  // initial
+  showIndex(0);
+
+  // make sure video elements are muted to allow autoplay in many browsers
+  videos.forEach(v=>{ v.muted=true; v.playsInline=true; });
+  
+  // friendly accessibility: close cart with ESC
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ cartSidebar.classList.remove('open'); } });
+
+  </script>
+</body>
+</html>
+

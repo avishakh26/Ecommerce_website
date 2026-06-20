@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>POSHAKH Ghor </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <!-- Preload critical background and logo images -->
+  <link rel="preload" as="image" href="bg3.jpg">
+  <link rel="preload" as="image" href="POSHAKH GHOR.jpg">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Audiowide&display=swap" rel="stylesheet">
+  <!-- Load non-critical FontAwesome CSS asynchronously -->
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <style>
+    :root{
+      --accent: #ffd9e2; /* pastel pink */
+      --accent-2: #e0f7ff; /* pastel blue */
+      --card: rgba(255,255,255,0.9);
+      --glass: rgba(255,255,255,0.12);
+      --text: #222;
+      --muted: #5b5b5b;
+      --radius: 14px;
+      --nav-height: 72px;
+    }
+    /* Theme palettes */
+    body.theme-dark{
+      --accent: #ff9ec7;
+      --accent-2: #7cc4ff;
+      --card: rgba(18,20,30,0.92);
+      --glass: rgba(255,255,255,0.08);
+      --text: #e8ecf1;
+      --muted: #a9b4c6;
+      background: url('darkbg.png') center/cover no-repeat fixed;
+      color:var(--text);
+    }
+    body.theme-dark::before{background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.6))}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    img{max-width:100%;height:auto}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background: url('bg8.png') center/cover no-repeat fixed;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      position:relative;
+      min-height:100vh;
+      overflow-x:hidden;
+      transition:background 0.45s ease, color 0.35s ease;
+    }
+    /* dim overlay for readability */
+    body::before{
+      content:'';position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.25));z-index:0;pointer-events:none;
+    }
+    /* animated overlay during theme swap */
+    body.theme-transition::after{
+      content:'';position:fixed;inset:-4px;z-index:2000;pointer-events:none;
+      background:radial-gradient(circle at 30% 30%, rgba(255,158,199,0.22), transparent 35%),
+                  radial-gradient(circle at 70% 70%, rgba(124,196,255,0.22), transparent 38%),
+                  rgba(0,0,0,0.2);
+      animation:themeSweep 0.65s ease;
+    }
+
+    /* ===== PREMIUM ANIMATIONS ===== */
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(24px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes fadeIn{
+      from{opacity:0}
+      to{opacity:1}
+    }
+    @keyframes slideInLeft{
+      from{opacity:0;transform:translateX(-32px)}
+      to{opacity:1;transform:translateX(0)}
+    }
+    @keyframes slideInRight{
+      from{opacity:0;transform:translateX(32px)}
+      to{opacity:1;transform:translateX(0)}
+    }
+    @keyframes scaleIn{
+      from{opacity:0;transform:scale(0.92)}
+      to{opacity:1;transform:scale(1)}
+    }
+    @keyframes glow{
+      0%,100%{box-shadow:0 0 0 rgba(255,217,226,0.4)}
+      50%{box-shadow:0 0 20px rgba(255,217,226,0.6)}
+    }
+    @keyframes float{
+      0%,100%{transform:translateY(0px)}
+      50%{transform:translateY(-8px)}
+    }
+    @keyframes shimmer{
+      0%{background-position:0 0}
+      100%{background-position:1000px 0}
+    }
+    @keyframes themeSweep{
+      0%{opacity:0;transform:scale(0.9)}
+      30%{opacity:0.6}
+      100%{opacity:0;transform:scale(1.08)}
+    }
+    @keyframes pulseBorder{
+      0%{border-color:rgba(255,107,129,0.3);box-shadow:0 0 0px rgba(255,107,129,0)}
+      50%{border-color:rgba(255,107,129,1);box-shadow:0 0 12px rgba(255,107,129,0.5)}
+      100%{border-color:rgba(255,107,129,0.3);box-shadow:0 0 0px rgba(255,107,129,0)}
+    }
+
+    /* ===== SCROLL TRIGGERED ANIMATIONS ===== */
+    .scroll-hidden{opacity:0;transform:translateY(40px)}
+    .scroll-visible{animation:fadeInUp 0.8s ease-out forwards}
+    .scroll-visible-stagger-1{animation:fadeInUp 0.8s ease-out 0.1s forwards}
+    .scroll-visible-stagger-2{animation:fadeInUp 0.8s ease-out 0.2s forwards}
+    .scroll-visible-stagger-3{animation:fadeInUp 0.8s ease-out 0.3s forwards}
+    .scroll-visible-stagger-4{animation:fadeInUp 0.8s ease-out 0.4s forwards}
+    .scroll-visible-left{animation:slideInLeft 0.8s ease-out forwards}
+    .scroll-visible-right{animation:slideInRight 0.8s ease-out forwards}
+    .scroll-visible-scale{animation:scaleIn 0.8s ease-out forwards}
+
+    /* NAVBAR */
+    nav{
+      position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;z-index:30;background:linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));backdrop-filter: blur(6px);box-shadow:0 6px 18px rgba(0,0,0,0.18);animation:slideInLeft 0.6s ease-out;transition:background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:white;animation:fadeInUp 0.7s ease-out}
+    .brand-logo{width:36px;height:36px;background:var(--card);border-radius:50%;display:block;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,0.18);transition:transform 0.3s ease;animation:scaleIn 0.8s ease-out}
+    .brand-logo:hover{transform:scale(1.1) rotate(5deg)}
+    .navlinks{display:flex;gap:14px;align-items:center}
+    .navlinks a{color:white;text-decoration:none;padding:8px 12px;border-radius:10px;transition:background .18s, transform .15s;font-weight:600;animation:fadeIn 0.7s ease-out}
+    .navlinks a:nth-child(1){animation-delay:0.1s}
+    .navlinks a:nth-child(2){animation-delay:0.15s}
+    .navlinks a:nth-child(3){animation-delay:0.2s}
+    .navlinks a:nth-child(4){animation-delay:0.25s}
+    .navlinks a:nth-child(5){animation-delay:0.3s}
+    .navlinks a:hover{background:rgba(255,255,255,0.06);transform:translateY(-2px)}
+
+    /* theme toggle */
+    .mode-toggle{appearance:none;-webkit-appearance:none;background:rgba(0,0,0,0.45);color:#fff;border:1px solid rgba(255,255,255,0.1);padding:10px 12px;border-radius:12px;font-weight:700;cursor:pointer;transition:all 0.25s ease;display:flex;align-items:center;justify-content:center;gap:8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn 0.7s ease-out;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent}
+    .mode-toggle:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.3);background:rgba(0,0,0,0.6)}
+    .mode-toggle:active{transform:scale(0.98);background:rgba(0,0,0,0.7)}
+
+    /* search bar */
+    .search-container{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border-radius:10px;padding:8px 12px;backdrop-filter:blur(4px);transition:background .2s, box-shadow .2s;animation:slideInRight 0.7s ease-out}
+    .search-container:focus-within{background:rgba(255,255,255,0.18);box-shadow:0 0 16px rgba(255,255,255,0.2)}
+    .search-icon{width:18px;height:18px;color:rgba(255,255,255,0.7);flex-shrink:0}
+    .search-input{background:transparent;border:none;color:white;font-family:inherit;font-size:14px;outline:none;width:180px}
+    .search-input::placeholder{color:rgba(255,255,255,0.6)}
+
+    .mobile-search-btn{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:white;cursor:pointer;transition:transform 0.2s ease, box-shadow 0.2s ease}
+    .mobile-search-btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,0.2)}
+    .mobile-search-btn:active{transform:scale(0.98)}
+    .mobile-search-btn i{font-size:14px}
+
+    /* cart icon */
+    .cart-btn{position:relative;display:flex;align-items:center;gap:8px;background:transparent;border:0;color:white;font-weight:700;cursor:pointer;transition:transform 0.3s ease;animation:fadeIn 0.7s ease-out}
+    .cart-btn:hover{transform:scale(1.05)}
+    .cart-btn .badge{position:absolute;top:-6px;right:-6px;background:#ff6b81;color:white;border-radius:999px;padding:3px 7px;font-size:12px;box-shadow:0 4px 10px rgba(0,0,0,0.3);animation:scaleIn 0.4s ease-out}
+
+    main{position:relative;z-index:2;padding-top:0;}
+    section{padding:clamp(40px,6vw,60px) clamp(16px,5vw,20px);max-width:1200px;margin:0 auto;animation:fadeInUp 0.8s ease-out}
+
+    /* Hero */
+    .hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(40px,8vw,72px) clamp(16px,6vw,28px)}
+    .hero h1{margin:0;font-family:'Audiowide', cursive;font-size:clamp(28px,6vw,44px);color:white;letter-spacing:0.2px;animation:slideInLeft 0.8s ease-out;transform-origin:left;line-height:1.1;display:flex;flex-direction:column;gap:6px}
+    .hero h1 .hero-line{display:block;white-space:normal}
+    .hero h1 .hero-brand{letter-spacing:0.35em}
+    .hero p{color:rgba(255,255,255,0.9);max-width:680px;font-size:clamp(14px,3.6vw,17px);line-height:1.55;animation:fadeInUp 0.9s ease-out;animation-delay:0.2s}
+    .cta{display:inline-block;background:var(--accent);color:var(--text);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;animation:scaleIn 0.7s ease-out;animation-delay:0.4s;transition:all 0.3s ease;box-shadow:0 8px 20px rgba(255,217,226,0.3);font-size:clamp(14px,3.7vw,16px)}
+    .cta:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(255,217,226,0.5)}
+
+    /* Shop grid */
+    .products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:0 8px 30px rgba(8,8,8,0.12);display:flex;flex-direction:column;gap:10px;animation:fadeInUp 0.6s ease-out;transition:all 0.3s ease, background 0.4s ease, color 0.35s ease, box-shadow 0.4s ease;transform-origin:center bottom;color:var(--text)}
+    .card:nth-child(1){animation-delay:0s}
+    .card:nth-child(2){animation-delay:0.1s}
+    .card:nth-child(3){animation-delay:0.2s}
+    .card:nth-child(4){animation-delay:0.3s}
+    .card:nth-child(5){animation-delay:0.1s}
+    .card:nth-child(6){animation-delay:0.2s}
+    .card:nth-child(7){animation-delay:0.3s}
+    .card:nth-child(8){animation-delay:0.4s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(8,8,8,0.25)}
+    .card img{width:100%;height:170px;object-fit:cover;border-radius:10px;transition:transform 0.3s ease;max-width:100%}
+    .card:hover img{transform:scale(1.05)}
+    .card h3{margin:0;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .add-btn{background:#8fd3c7;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700;transition:all 0.3s ease;position:relative;overflow:hidden}
+    .add-btn:hover{background:#7cc4b8;transform:scale(1.05)}
+    .add-btn:active{transform:scale(0.98)}
+    .buy-btn{background:#ff6b81;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;color:white;font-weight:700;transition:all 0.3s ease;position:relative;overflow:hidden}
+    .buy-btn:hover{background:#ff5573;transform:scale(1.05);box-shadow:0 6px 20px rgba(255,107,129,0.4)}
+    .buy-btn:active{transform:scale(0.98)}
+    /* size selector */
+    .size-selector{display:flex;gap:8px;margin-top:8px;animation:fadeInUp 0.6s ease-out;animation-delay:0.1s}
+    .size-btn{background:rgba(0,0,0,0.03);border:1px solid rgba(0,0,0,0.15);padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600;transition:all 0.2s ease;color:var(--text)}
+    .size-btn:hover{border-color:rgba(0,0,0,0.3);background:rgba(0,0,0,0.08)}
+    .size-btn.active{background:#ff6b81;color:white;border-color:transparent;animation:scaleIn 0.3s ease-out}
+    .display-price{font-weight:800}
+
+    /* Cart sidebar */
+    .cart-sidebar{position:fixed;right:18px;top:var(--nav-height);width:340px;max-width:92vw;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.95));border-radius:12px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,0.3);transform:translateX(112%);transition:transform .28s cubic-bezier(0.34, 1.56, 0.64, 1);z-index:100}
+    .cart-sidebar.open{transform:translateX(0);animation:slideInRight 0.4s ease-out}
+    .cart-sidebar h4{margin:6px 0 12px 0;animation:fadeIn 0.4s ease-out}
+    .cart-item{display:flex;gap:8px;align-items:center;padding:8px;border-radius:10px;animation:fadeInUp 0.3s ease-out;transition:all 0.2s ease}
+    .cart-item:hover{background:rgba(0,0,0,0.02);transform:translateX(4px)}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px;transition:transform 0.3s ease}
+    .cart-item:hover img{transform:scale(1.1)}
+    .cart-item .meta{flex:1}
+    .cart-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;animation:slideInUp 0.3s ease-out}
+    .checkout{background:#ff6b81;color:white;padding:10px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:800;transition:all 0.3s ease}
+    .checkout:hover{background:#ff5573;transform:scale(1.05);box-shadow:0 6px 20px rgba(255,107,129,0.4)}
+    .checkout:active{transform:scale(0.98)}
+
+    /* Advertisement video carousel */
+    .video-carousel{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));padding:12px;animation:fadeInUp 0.8s ease-out;cursor:grab;user-select:none}
+    .video-carousel:active{cursor:grabbing}
+    .video-track{display:flex;gap:10px;transition:transform .45s cubic-bezier(0.34, 1.56, 0.64, 1)}
+    .video-card{min-width:100%;flex:0 0 100%;border-radius:10px;overflow:hidden;animation:scaleIn 0.5s ease-out}
+    .video-card video{width:100%;height:360px;object-fit:cover;border-radius:10px;background:var(--muted);transition:transform 0.3s ease;pointer-events:none;max-width:100%}
+    .video-card:hover video{transform:scale(1.03)}
+    .carousel-controls{position:absolute;top:50%;left:8px;right:8px;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none;z-index:10}
+    .carousel-controls button{pointer-events:all;background:rgba(255,255,255,0.85);border:0;padding:8px 10px;border-radius:999px;cursor:pointer;transition:all 0.2s ease}
+    .carousel-controls button:hover{background:rgba(255,255,255,1);transform:scale(1.1)}
+    .carousel-controls button:active{transform:scale(0.95)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .contact-card{background:var(--card);padding:16px;border-radius:12px;animation:fadeInUp 0.7s ease-out;transition:all 0.3s ease, background 0.4s ease, color 0.35s ease, box-shadow 0.4s ease;color:var(--text)}
+    .contact-card:nth-child(1){animation-delay:0s}
+    .contact-card:nth-child(2){animation-delay:0.1s}
+    .contact-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,0.15)}
+    .contact-card h3{margin-top:0;animation:fadeInUp 0.6s ease-out;animation-delay:0.1s;line-height:1.2}
+    form .field{display:flex;flex-direction:column;margin-bottom:12px;animation:fadeInUp 0.6s ease-out}
+    form .field:nth-child(1){animation-delay:0.15s}
+    form .field:nth-child(2){animation-delay:0.2s}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);transition:all 0.3s ease}
+    input:focus,textarea:focus{border-color:#ffd9e2;box-shadow:0 0 12px rgba(255,217,226,0.3);transform:scale(1.01)}
+    button[type=submit]{background:var(--accent-2);border:0;padding:10px;border-radius:10px;cursor:pointer;font-weight:700;transition:all 0.3s ease;animation:fadeInUp 0.6s ease-out;animation-delay:0.2s}
+    button[type=submit]:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(224,247,255,0.4)}
+    button[type=submit]:active{transform:scale(0.98)}
+    #sendWA{background:#25D366;color:white;border:0;padding:10px;border-radius:10px;cursor:pointer;font-weight:700;transition:all 0.3s ease}
+    #sendWA:hover{background:#20BA5F;transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,211,102,0.4)}
+    #sendWA:active{transform:scale(0.98)}
+
+    footer{padding:18px;text-align:center;color:rgba(255,255,255,0.9);animation:fadeIn 0.8s ease-out;animation-delay:0.5s}
+
+    /* ===== PURCHASE MODAL ===== */
+    .purchase-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(4px);animation:fadeIn 0.3s ease-out}
+    .purchase-modal-overlay.active{display:flex}
+    .purchase-modal-content{background:white;border-radius:16px;padding:32px;max-width:500px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);animation:scaleIn 0.4s cubic-bezier(0.34,1.56,0.64,1);color:var(--text);transition:background 0.4s ease, color 0.35s ease, box-shadow 0.4s ease, border-color 0.4s ease}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;border-bottom:2px solid rgba(0,0,0,0.08);padding-bottom:16px}
+    .modal-header h2{margin:0;font-size:24px;color:var(--text)}
+    .modal-close-btn{background:none;border:none;font-size:28px;cursor:pointer;color:var(--muted);transition:all 0.2s ease;padding:0}
+    .modal-close-btn:hover{color:var(--text);transform:rotate(90deg)}
+    
+    .product-summary{background:linear-gradient(135deg, rgba(255,217,226,0.15), rgba(224,247,255,0.15));padding:16px;border-radius:12px;margin-bottom:20px;border-left:4px solid var(--accent)}
+    .product-summary h4{margin:0 0 8px 0;color:var(--text);font-size:14px;text-transform:uppercase;letter-spacing:0.5px}
+    .product-summary p{margin:4px 0;color:var(--muted);font-size:13px}
+    .product-summary .total-price{font-size:18px;font-weight:800;color:var(--text);margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,0.1)}
+    
+    .form-group{margin-bottom:18px;display:flex;flex-direction:column}
+    .form-group label{font-weight:600;color:var(--text);margin-bottom:8px;font-size:14px}
+    .form-group input,.form-group select,.form-group textarea{padding:12px;border:2px solid rgba(0,0,0,0.1);border-radius:10px;font-family:inherit;font-size:14px;transition:all 0.3s ease}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 12px rgba(255,217,226,0.4)}
+    .form-group textarea{resize:vertical;min-height:80px}
+    
+    .form-buttons{display:flex;gap:12px;margin-top:24px}
+    .form-buttons button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:700;cursor:pointer;transition:all 0.3s ease;font-size:14px}
+    .btn-purchase{background:var(--accent);color:var(--text)}
+    .btn-purchase:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,217,226,0.4)}
+    .btn-purchase:active{transform:scale(0.98)}
+    .btn-purchase:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+    .btn-cancel-purchase{background:rgba(0,0,0,0.06);color:var(--text)}
+    .btn-cancel-purchase:hover{background:rgba(0,0,0,0.1)}
+    
+    .form-message{display:none;padding:12px;border-radius:10px;margin-bottom:16px;font-weight:600;text-align:center;animation:fadeInUp 0.3s ease-out}
+    .form-message.success{background:rgba(143,211,199,0.2);color:#6a9a8f;border:1px solid #8fd3c7}
+    .form-message.error{background:rgba(255,107,129,0.2);color:#d63a52;border:1px solid #ff6b81}
+
+    /* ===== BKASH PAYMENT INTERFACE ===== */
+    #bkashPaymentSection{display:none;background:linear-gradient(135deg, rgba(224,247,255,0.15), rgba(255,217,226,0.15));padding:20px;border-radius:12px;margin:20px 0;border-left:4px solid #e8136f;animation:slideInLeft 0.4s ease-out}
+    #bkashPaymentSection.show{display:block}
+    .bkash-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .bkash-logo{font-size:32px;font-weight:700;color:#e8136f}
+    .bkash-header h3{margin:0;color:var(--text);font-size:18px}
+    
+    .payment-info{background:white;padding:16px;border-radius:10px;margin-bottom:16px;border:2px solid #e8136f}
+    .payment-info p{margin:8px 0;color:var(--text)}
+    .payment-info strong{color:#e8136f;font-size:16px}
+    .payment-phone{font-size:24px;font-weight:800;color:#e8136f;letter-spacing:2px;text-align:center;padding:12px;background:rgba(232,19,111,0.1);border-radius:8px;margin:12px 0}
+    .payment-amount{font-size:20px;font-weight:700;color:#222;text-align:center;padding:10px;background:rgba(255,217,226,0.3);border-radius:8px;margin:12px 0}
+    
+    .bkash-steps{background:white;padding:16px;border-radius:10px;margin-bottom:16px}
+    .bkash-steps h4{margin:0 0 12px 0;color:var(--text)}
+    .step{display:flex;gap:12px;margin-bottom:12px;padding:10px;background:rgba(232,19,111,0.05);border-radius:8px}
+    .step-number{min-width:32px;height:32px;background:#e8136f;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .step-text{flex:1;color:var(--muted);font-size:14px}
+    
+    .bkash-note{background:rgba(232,19,111,0.1);padding:12px;border-radius:8px;border-left:4px solid #e8136f;color:var(--muted);font-size:14px;margin-bottom:16px}
+    
+    .bkash-buttons{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-bkash-confirm{background:#e8136f;color:white;border:none;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:700;transition:all 0.3s ease;flex:1;min-width:150px}
+    .btn-bkash-confirm:hover{background:#d00d60;transform:translateY(-2px);box-shadow:0 6px 16px rgba(232,19,111,0.4)}
+    .btn-bkash-confirm:active{transform:scale(0.98)}
+    .btn-bkash-back{background:rgba(0,0,0,0.06);color:var(--text);border:none;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:700;transition:all 0.3s ease;flex:1;min-width:150px}
+    .btn-bkash-back:hover{background:rgba(0,0,0,0.1)}
+
+    /* ===== PAYMENT METHOD INTERFACES ===== */
+    .payment-interface{display:none;background:linear-gradient(135deg, rgba(224,247,255,0.15), rgba(255,217,226,0.15));padding:20px;border-radius:12px;margin:20px 0;animation:slideInLeft 0.4s ease-out;color:var(--text);transition:background 0.4s ease, color 0.35s ease, box-shadow 0.4s ease}
+    .payment-interface.show{display:block}
+    
+    /* ROCKET */
+    .payment-interface.rocket{border-left:4px solid #ff6c00}
+    .payment-interface.rocket .payment-method-logo{color:#ff6c00}
+    .payment-interface.rocket .step-number{background:#ff6c00}
+    .payment-interface.rocket .payment-phone{color:#ff6c00;background:rgba(255,108,0,0.1)}
+    .payment-interface.rocket .payment-amount{border-color:#ff6c00}
+    .payment-interface.rocket .bkash-note{background:rgba(255,108,0,0.1);border-left-color:#ff6c00}
+    .payment-interface.rocket .btn-confirm{background:#ff6c00}
+    .payment-interface.rocket .btn-confirm:hover{background:#e65a00}
+    
+    /* NAGAD */
+    .payment-interface.nagad{border-left:4px solid #0066ff}
+    .payment-interface.nagad .payment-method-logo{color:#0066ff}
+    .payment-interface.nagad .step-number{background:#0066ff}
+    .payment-interface.nagad .payment-phone{color:#0066ff;background:rgba(0,102,255,0.1)}
+    .payment-interface.nagad .payment-amount{border-color:#0066ff}
+    .payment-interface.nagad .bkash-note{background:rgba(0,102,255,0.1);border-left-color:#0066ff}
+    .payment-interface.nagad .btn-confirm{background:#0066ff}
+    .payment-interface.nagad .btn-confirm:hover{background:#0052cc}
+    
+    /* BANK TRANSFER & CREDIT CARD STYLES REMOVED */
+
+    /* ===== ORDER PROGRESS POPUP ===== */
+    .order-progress-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:999;backdrop-filter:blur(8px);animation:fadeIn 0.4s ease-out}
+    .order-progress-overlay.active{display:flex}
+    .order-progress-box{background:linear-gradient(135deg,#8fd3c7,#7cc4b8);padding:50px 40px;border-radius:24px;max-width:480px;width:90%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,0.5);animation:scaleIn 0.6s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
+    .order-progress-box::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%);animation:float 3s ease-in-out infinite}
+    .order-progress-icon{font-size:80px;margin-bottom:20px;animation:scaleIn 0.7s ease-out 0.3s both}
+    .order-progress-box h2{margin:0 0 16px 0;font-size:32px;color:white;text-shadow:0 2px 10px rgba(0,0,0,0.2)}
+    .order-progress-box p{margin:0 0 24px 0;font-size:18px;line-height:1.6;color:rgba(255,255,255,0.95);font-weight:500}
+    .order-progress-ok-btn{background:white;color:#7cc4b8;border:none;padding:14px 40px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:all 0.3s ease;box-shadow:0 4px 15px rgba(0,0,0,0.2);animation:scaleIn 0.7s ease-out 0.5s both}
+    .order-progress-ok-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.3);background:rgba(255,255,255,0.95)}
+    .order-progress-ok-btn:active{transform:scale(0.98)}
+
+    /* Dark mode surface tweaks */
+    body.theme-dark nav{background:linear-gradient(90deg, rgba(6,8,14,0.85), rgba(14,16,24,0.7));box-shadow:0 10px 30px rgba(0,0,0,0.55)}
+    body.theme-dark .navlinks a{color:var(--text)}
+    body.theme-dark .search-container{background:rgba(255,255,255,0.08)}
+    body.theme-dark .search-input::placeholder{color:rgba(232,236,241,0.7)}
+    body.theme-dark .video-carousel{background:linear-gradient(180deg, rgba(24,28,38,0.95), rgba(18,20,28,0.95));box-shadow:0 12px 32px rgba(0,0,0,0.6)}
+    body.theme-dark .card, body.theme-dark .contact-card, body.theme-dark .cart-sidebar, body.theme-dark .purchase-modal-content, body.theme-dark .payment-info, body.theme-dark .bkash-steps, body.theme-dark .bank-details, body.theme-dark .payment-interface{background:var(--card);box-shadow:0 12px 32px rgba(0,0,0,0.55);border-color:rgba(255,255,255,0.06)}
+    body.theme-dark .cart-sidebar{color:var(--text);border:1px solid rgba(255,255,255,0.05)}
+    body.theme-dark input, body.theme-dark textarea, body.theme-dark select{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:var(--text)}
+    body.theme-dark input::placeholder, body.theme-dark textarea::placeholder{color:rgba(232,236,241,0.6)}
+    body.theme-dark select option{background:#1a1a1a;color:rgba(232,236,241,0.95)}
+    body.theme-dark select option:hover{background:#2a2a2a}
+    body.theme-dark select option:checked{background:rgba(124,196,184,0.3);color:rgba(232,236,241,0.95)}
+    body.theme-dark .size-btn{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.06);color:var(--text)}
+    body.theme-dark .size-btn:hover{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.12)}
+    body.theme-dark .size-btn.active{background:#ff6b81;color:white;border-color:transparent}
+    body.theme-dark .bkash-note{background:rgba(255,255,255,0.08);color:var(--text)}
+    body.theme-dark .payment-phone{background:rgba(255,255,255,0.06)}
+    body.theme-dark .payment-amount{background:rgba(255,255,255,0.05);color:var(--text)}
+    body.theme-dark footer{color:rgba(232,236,241,0.82)}
+    body.theme-dark .hero p{color:rgba(232,236,241,0.86)}
+
+    /* Responsive */
+    @media (max-width:1200px){
+      .products-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    }
+
+    @media (max-width:1024px){
+      .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      .hero h1{font-size:clamp(28px,5vw,34px)}
+      nav{padding:12px 14px; flex-wrap:wrap;}
+      .navlinks{gap:10px}
+      .navlinks a{font-size:14px; padding:6px 10px;}
+      .search-input{width:140px;}
+    }
+
+    @media (max-width:780px){
+      nav{padding:10px 14px;gap:10px}
+      .brand{font-size:16px}
+      .search-container{flex:1}
+      .search-input{width:100%;min-width:120px}
+      .mode-toggle{padding:9px 10px;font-size:13px}
+      section{padding:clamp(36px,7vw,48px) clamp(14px,6vw,18px)}
+      .hero{gap:12px;padding:clamp(34px,8vw,56px) clamp(16px,6vw,24px)}
+      .products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .card img{height:180px}
+      .price-row{gap:10px}
+      .contact-grid{grid-template-columns:1fr}
+      .video-card video{height:auto;max-height:360px}
+    }
+
+    @media (max-width:540px){
+      nav{padding:10px;flex-wrap:wrap;justify-content:space-between;gap:8px;height:auto;min-height:var(--nav-height)}
+      .navlinks{display:flex;overflow-x:auto;width:100%;order:6;padding:4px 0;margin-top:4px;-webkit-overflow-scrolling:touch;gap:10px}
+      .navlinks::-webkit-scrollbar { display:none; }
+      .navlinks a{white-space:nowrap;font-size:13px;padding:6px 10px}
+      .brand{font-size:15px}
+      .search-container{display:none;width:100%;order:5}
+      body.mobile-search-open .search-container{display:flex}
+      .mobile-search-btn{display:inline-flex}
+      .mode-toggle{padding:9px 12px;font-size:13px}
+      .hero{align-items:center;text-align:center}
+      .hero h1{font-size:clamp(26px,8vw,32px);align-items:center}
+      .hero h1 .hero-brand{letter-spacing:0.3em}
+      .hero p{font-size:clamp(13px,4vw,15px);max-width:100%}
+      .cta{width:100%;text-align:center}
+      .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .card{padding:10px}
+      .card img{height:160px;max-height:none}
+      .card h3{font-size:14px}
+      .card p{font-size:12px}
+      .display-price{font-size:13px}
+      .size-btn{padding:4px 6px;font-size:12px}
+      .price-row{flex-direction:column;align-items:stretch;gap:6px}
+      .price-row .add-btn, .price-row .buy-btn{width:100%;padding:8px;font-size:13px}
+      .contact-card{padding:14px}
+      .contact-card h3{font-size:18px}
+      .contact-card p, .contact-card a{font-size:14px}
+      .video-card video{max-height:260px}
+      .cart-sidebar{left:8px;right:8px;top:auto;bottom:12px;width:calc(100% - 16px);max-width:none;height:auto;transform:translateY(120%);transition:transform .28s cubic-bezier(0.34, 1.56, 0.64, 1);max-height:80vh;overflow-y:auto}
+      .cart-sidebar.open{transform:translateY(0)}
+      .checkout{width:100%}
+      .carousel-controls button{padding:12px 14px;font-size:18px}
+      .purchase-modal-content{padding: 20px 16px; border-radius: 12px; max-height:85vh}
+      .modal-header{margin-bottom:16px; padding-bottom:12px}
+      .modal-header h2{font-size: 20px}
+    }
+
+  </style>
+</head>
+<body class="theme-light">
+  <nav>
+    <div class="brand">
+      <img src="POSHAKH GHOR.jpg" alt="POSHAKH GHOR logo" class="brand-logo" fetchpriority="high" decoding="async" />
+      <div style="color:white">POSHAKH GHOR</div>
+    </div>
+    <div class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#available-perfumes">Available Jerseys</a>
+      <a href="#about">About</a>
+      <a href="#advertisement">Advertisement</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="mode-toggle" id="themeToggle" aria-label="Toggle color mode" aria-pressed="false">🌙 Dark Mode</button>
+    <div class="search-container">
+      <svg class="search-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <input class="search-input" type="text" placeholder="Search products..." id="searchInput" aria-label="Search products">
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="mobile-search-btn" id="mobileSearchBtn" aria-label="Toggle search">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+      <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+        🛒 <span style="color:white;margin-left:6px">Cart</span>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>
+        <span class="hero-line">Welcome to</span>
+        <span class="hero-line hero-brand">POSHAKH Ghor</span>
+      </h1>
+      <p>We bring you premium quality sports jerseys, fan wear, custom kits, and casual jerseys with top-notch designs and comfortable fabrics. Whether you're cheering for your favorite team or looking for everyday style, we've got you covered🤍</p>
+      <a class="cta" href="#available-perfumes">Shop Now</a>
+    </section>
+
+    <section id="available-perfumes">
+      <h2 style="color:white">Available Jerseys</h2>
+      <div class="products-grid" id="productsGrid">
+        <!-- product cards inserted by JS -->
+      </div>
+    </section>
+
+    <section id="about" style="background:linear-gradient(135deg, rgba(255,217,226,0.15), rgba(224,247,255,0.15));border-radius:var(--radius);padding:40px">
+      <h2 style="color:white;margin-top:0">About Us</h2>
+      <div style="color:rgba(255,255,255,0.95);line-height:1.8;max-width:900px;font-size:15px">
+        <p>D E V I N E is a perfume brand crafted with passion, precision, and a love for timeless elegance.</p>
+        
+        <p>Every fragrance we create is designed to tell a story—one that reflects personality, confidence, and the beauty of individuality.</p>
+        
+        <p>Inspired by purity and sophistication, our scents blend premium ingredients to deliver long-lasting impressions that stay with you throughout the day.</p>
+        
+        <p>At D E V I N E, we believe fragrance is more than just a scent</p>
+        
+        <p>it's an experience, a signature, a memory. Our mission is to bring luxury into everyday life with perfumes that feel divine, smell unforgettable, and express who you truly are.</p>
+      </div>
+    </section>
+
+    <section id="advertisement">
+      <h2 style="color:white">Advertisement</h2>
+      <div class="video-carousel" id="videoCarousel">
+        <div class="video-track" id="videoTrack">
+          <!-- videos inserted by JS -->
+          <div class="video-card">
+            <video src="aaa.mp4" playsinline muted loop preload="none"></video>
+          </div>
+          <div class="video-card">
+            <video src="vids_c.mp4" playsinline muted loop preload="none"></video>
+          </div>
+          <div class="video-card">
+            <video src="vids_d.mp4" playsinline muted loop preload="none"></video>
+          </div>
+          <div class="video-card">
+            <video src="vids_e.mp4" playsinline muted loop preload="none"></video>
+          </div>
+
+          <div class="video-card">
+            <video src="vids_g.mp4" playsinline muted loop preload="none"></video>
+          </div>
+
+          <div class="video-card">
+            <video src="vids_h.mp4" playsinline muted loop preload="none"></video>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button id="prevBtn" aria-label="Previous">◀</button>
+          <button id="nextBtn" aria-label="Next">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 style="color:white">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Get in Touch</h3>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#ff6b81">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <strong>Address</strong>
+                <p style="margin:4px 0 0 0;color:var(--muted)">Dhaka, Bangladesh</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#ff6b81">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <div>
+                <strong>Phone</strong>
+                <p style="margin:4px 0 0 0"><a href="tel:+8801572919042" style="color:var(--muted);text-decoration:none;transition:color .2s">+8801572919042</a></p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#ff6b81">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <div>
+                <strong>Email</strong>
+                <p style="margin:4px 0 0 0"><a href="mailto:POSHAKH GHORbd.shop@gmail.com" style="color:var(--muted);text-decoration:none;transition:color .2s">POSHAKH GHORbd.shop@gmail.com</a></p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true" style="color:#25D366;font-size:24px"></i>
+              <div>
+                <strong>WhatsApp</strong>
+                <p style="margin:4px 0 0 0"><a href="https://wa.me/8801572919042" style="color:var(--muted);text-decoration:none;transition:color .2s" target="_blank">POSHAKH Ghor</a></p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color:#1877F2">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              <div>
+                <strong>Facebook</strong>
+                <p style="margin:4px 0 0 0"><a href="https://www.facebook.com/POSHAKH GHOR22" style="color:var(--muted);text-decoration:none;transition:color .2s" target="_blank">POSHAKH Ghor</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3>Send us a message</h3>
+          <form id="contactForm">
+            <div class="field"><label for="cemail">Your Name</label><input id="cemail" type="email" required /></div>
+            <div class="field"><label for="cmessage">Message</label><textarea id="cmessage" rows="4" required></textarea></div>
+            <div style="display:flex;gap:10px">
+              <button type="submit">Send Email</button>
+              <button type="button" id="sendWA">Send WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PURCHASE MODAL -->
+  <div class="purchase-modal-overlay" id="purchaseModal">
+    <div class="purchase-modal-content">
+      <div class="modal-header">
+        <h2>Complete Purchase</h2>
+        <button class="modal-close-btn" id="closePurchaseBtn">&times;</button>
+      </div>
+      
+      <div class="form-message" id="purchaseMessage"></div>
+      
+      <div class="product-summary">
+        <h4>Order Summary</h4>
+        <p id="summaryProduct"></p>
+        <p id="summarySize"></p>
+        <div class="total-price" id="summaryPrice"></div>
+      </div>
+      
+      <form id="purchaseForm">
+        <div class="form-group">
+          <label for="purchaseName">Full Name *</label>
+          <input type="text" id="purchaseName" required placeholder="Enter your full name">
+        </div>
+        
+        <div class="form-group">
+          <label for="purchaseEmail">Email Address *</label>
+          <input type="email" id="purchaseEmail" required placeholder="Enter your email">
+        </div>
+        
+        <div class="form-group">
+          <label for="purchasePhone">Phone Number *</label>
+          <input type="tel" id="purchasePhone" required placeholder="Enter your phone number">
+        </div>
+        
+        <div class="form-group">
+          <label for="purchaseAddress">Full Address *</label>
+          <textarea id="purchaseAddress" required placeholder="Enter your complete address (street, city, postal code)"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="purchasePayment">Payment Method *</label>
+          <select id="purchasePayment" required>
+            <option value="">-- Select Payment Method --</option>
+            <option value="cash-on-delivery">Cash on Delivery</option>
+            <option value="bkash">bKash</option>
+            <option value="nagad">Nagad</option>
+            <option value="rocket">Rocket</option>
+          </select>
+        </div>
+        
+        <!-- Transaction ID Input (shown for online payment methods) -->
+        <div class="form-group" id="transactionIdGroup" style="display: none; background: rgba(255, 107, 129, 0.15); padding: 16px; border-radius: 12px; border: 2px dashed #ff6b81; margin-top: 15px; animation: pulseBorder 2s infinite;">
+          <label for="transactionId" style="color: #ff6b81; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12h-4v4h4z"/></svg>
+            Transaction ID *
+          </label>
+          <input type="text" id="transactionId" placeholder="Enter your transaction ID (e.g., TRX123456789)" style="width: 100%; box-sizing: border-box; border: 2px solid #ff6b81; box-shadow: 0 0 10px rgba(255,107,129,0.2);" />
+          <small style="display: block; margin-top: 6px; color: #ff6b81; font-weight: 600;">
+            Wait for the SMS and enter the exact transaction ID you received to confirm your order!
+          </small>
+        </div>
+        
+        <!-- BKASH PAYMENT INTERFACE -->
+        <div id="bkashPaymentSection">
+          <div class="bkash-header">
+            <div class="bkash-logo">💳</div>
+            <h3>bKash Payment</h3>
+          </div>
+          
+          <div class="payment-info">
+            <p><strong>Recipient:</strong>POSHAKH Ghor</p>
+            <p><strong>bKash Number:</strong></p>
+            <div class="payment-phone">01727947869</div>
+            <p><strong>Amount to Pay:</strong></p>
+            <div class="payment-amount" id="bkashAmount">৳0</div>
+          </div>
+          
+          <div class="bkash-steps">
+            <h4>📱 How to Pay via bKash:</h4>
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-text">Open bKash App or dial <strong>*247#</strong></div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-text">Select "Send Money"</div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-text">Enter recipient number: <strong>01727947869</strong></div>
+            </div>
+            <div class="step">
+              <div class="step-number">4</div>
+              <div class="step-text">Enter the amount and confirm</div>
+            </div>
+            <div class="step">
+              <div class="step-number">5</div>
+              <div class="step-text">Enter your bKash PIN to complete</div>
+            </div>
+          </div>
+          
+          <div class="bkash-note">
+            ⚠️ <strong>Important:</strong> After completing the bKash transaction, click "Payment Done" below to confirm. Our team will verify your payment and process your order.
+          </div>
+          
+          <div class="bkash-buttons">
+            <button type="button" class="btn-bkash-back" id="backFromBkash">Back</button>
+            <button type="button" class="btn-bkash-confirm payment-confirm" id="confirmBkashPayment">Payment Done ✓</button>
+          </div>
+        </div>
+        
+        <!-- ROCKET PAYMENT INTERFACE -->
+        <div id="rocketPaymentSection" class="payment-interface rocket">
+          <div class="bkash-header">
+            <div class="payment-method-logo">📱</div>
+            <h3>Rocket Payment</h3>
+          </div>
+          
+          <div class="payment-info">
+            <p><strong>Recipient:</strong>POSHAKH Ghor</p>
+            <p><strong>Rocket Number:</strong></p>
+            <div class="payment-phone">01733123456</div>
+            <p><strong>Amount to Pay:</strong></p>
+            <div class="payment-amount" id="rocketAmount">৳0</div>
+          </div>
+          
+          <div class="bkash-steps">
+            <h4>📱 How to Pay via Rocket:</h4>
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-text">Open Rocket App or dial <strong>*322#</strong></div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-text">Select "Send Money" or "Remittance"</div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-text">Enter recipient number: <strong>01733123456</strong></div>
+            </div>
+            <div class="step">
+              <div class="step-number">4</div>
+              <div class="step-text">Enter the amount and confirm</div>
+            </div>
+            <div class="step">
+              <div class="step-number">5</div>
+              <div class="step-text">Enter your Rocket PIN to complete</div>
+            </div>
+          </div>
+          
+          <div class="bkash-note">
+            ⚠️ <strong>Important:</strong> After completing the transaction, click "Payment Done" to confirm your order.
+          </div>
+          
+          <div class="bkash-buttons">
+            <button type="button" class="btn-bkash-back payment-back">Back</button>
+            <button type="button" class="btn-bkash-confirm btn-confirm payment-confirm">Payment Done ✓</button>
+          </div>
+        </div>
+        
+        <!-- NAGAD PAYMENT INTERFACE -->
+        <div id="nagadPaymentSection" class="payment-interface nagad">
+          <div class="bkash-header">
+            <div class="payment-method-logo">💳</div>
+            <h3>Nagad Payment</h3>
+          </div>
+          
+          <div class="payment-info">
+            <p><strong>Recipient:</strong> POSHAKH Ghor</p>
+            <p><strong>Nagad Number:</strong></p>
+            <div class="payment-phone">01974123456</div>
+            <p><strong>Amount to Pay:</strong></p>
+            <div class="payment-amount" id="nagadAmount">৳0</div>
+          </div>
+          
+          <div class="bkash-steps">
+            <h4>📱 How to Pay via Nagad:</h4>
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-text">Open Nagad App or dial <strong>*167#</strong></div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-text">Select "Send Money"</div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-text">Enter recipient number: <strong>01974123456</strong></div>
+            </div>
+            <div class="step">
+              <div class="step-number">4</div>
+              <div class="step-text">Enter the amount and confirm</div>
+            </div>
+            <div class="step">
+              <div class="step-number">5</div>
+              <div class="step-text">Enter your Nagad PIN to complete</div>
+            </div>
+          </div>
+          
+          <div class="bkash-note">
+            ⚠️ <strong>Important:</strong> After completing the transaction, click "Payment Done" to confirm your order. Our team will verify your payment and process your order.
+          </div>
+          
+          <div class="bkash-buttons">
+            <button type="button" class="btn-bkash-back payment-back">Back</button>
+            <button type="button" class="btn-bkash-confirm btn-confirm payment-confirm">Payment Done ✓</button>
+          </div>
+        </div>
+        
+        <div class="form-buttons">
+          <button type="button" class="btn-cancel-purchase" id="cancelPurchaseBtn">Cancel</button>
+          <button type="submit" class="btn-purchase" id="submitPurchaseBtn">Complete Purchase</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <aside class="cart-sidebar" id="cartSidebar" aria-hidden="true">
+    <h4>Your Cart</h4>
+    <div id="cartItemsList" style="max-height:420px;overflow:auto;padding-right:6px"></div>
+    <div class="cart-footer">
+      <div style="font-weight:800">Total: <span id="cartTotal">৳0</span></div>
+      <button class="checkout" id="checkoutBtn">Buy Now</button>
+    </div>
+  </aside>
+
+  <!-- Order Progress Popup -->
+  <div class="order-progress-overlay" id="orderProgressOverlay">
+    <div class="order-progress-box">
+      <div class="order-progress-icon">✓</div>
+      <h2>Order Received!</h2>
+      <p>Your order is in progress</p>
+      <button class="order-progress-ok-btn" id="orderProgressOkBtn">OK</button>
+    </div>
+  </div>
+
+  <!-- Admin Modals -->
+  <div class="purchase-modal-overlay" id="adminLoginModal">
+    <div class="purchase-modal-content" style="max-width:400px">
+      <div class="modal-header">
+        <h2>Admin Login</h2>
+        <button class="modal-close-btn" id="closeAdminLoginBtn">&times;</button>
+      </div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="adminUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="adminPass" autocomplete="current-password" required />
+        </div>
+        <p id="adminError" style="color:red;display:none;font-size:14px;margin-bottom:10px">Invalid credentials!</p>
+        <button type="submit" class="btn-purchase" style="width:100%">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="purchase-modal-overlay" id="adminProductModal">
+    <div class="purchase-modal-content" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2>Admin Dashboard</h2>
+        <button class="modal-close-btn" id="closeAdminProductBtn">&times;</button>
+      </div>
+      
+      <div style="margin-bottom: 24px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 16px;">
+        <h3 style="margin-top:0">Add New Product</h3>
+        <form id="adminProductForm">
+          <div class="form-group">
+            <label>Product Title</label>
+            <input type="text" id="newProdTitle" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" id="newProdDesc" required />
+          </div>
+          <div style="display:flex;gap:12px;margin-bottom:18px">
+            <div style="flex:1" class="form-group mb-0">
+              <label>L Price (৳)</label>
+              <input type="number" id="newProdPrice6" required min="0" />
+            </div>
+            <div style="flex:1" class="form-group mb-0">
+              <label>M Price (৳)</label>
+              <input type="number" id="newProdPrice15" required min="0" />
+            </div>
+            <div style="flex:1" class="form-group mb-0">
+              <label>XL Price (৳)</label>
+              <input type="number" id="newProdPrice30" required min="0" />
+            </div>
+            <div style="flex:1" class="form-group mb-0">
+              <label>XXL Price (৳)</label>
+              <input type="number" id="newProdPrice30" required min="0" />
+            </div>
+            <div style="flex:1" class="form-group mb-0">
+              <label>XXXL Price (৳)</label>
+              <input type="number" id="newProdPrice30" required min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Product Photo</label>
+            <input type="file" id="newProdImg" accept="image/*" required />
+          </div>
+          <button type="submit" class="btn-purchase" style="width:100%">Add Product</button>
+        </form>
+      </div>
+
+      <div>
+        <h3 style="margin-top:0">Manage Products</h3>
+        <div id="adminManageProductList" style="max-height: 250px; overflow-y: auto;">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div style="margin-bottom:8px">© 2025 D E V I N E. Stay tuned with us. Designed & developed by <a href="https://avishakh.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Avishakh Chakrabortty</a>.</div>
+    <div><a href="#" id="adminLoginLink" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:12px">Admin Login</a></div>
+  </footer>
+
+  <script>
+  // OK button handler for order progress popup
+  document.getElementById('orderProgressOkBtn').addEventListener('click', () => {
+    window.location.href = 'index.html';
+  });
+  
+  // Theme toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('POSHAKH GHOR_theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const startingTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+  let themeTimer;
+  function applyTheme(theme){
+    document.body.classList.toggle('theme-dark', theme === 'dark');
+    document.body.classList.toggle('theme-light', theme !== 'dark');
+    document.body.classList.add('theme-transition');
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(()=> document.body.classList.remove('theme-transition'), 700);
+    if(themeToggle){
+      themeToggle.textContent = theme === 'dark' ? '☀ Light Mode' : '🌙 Dark Mode';
+      themeToggle.setAttribute('aria-pressed', theme === 'dark');
+    }
+    localStorage.setItem('POSHAKH GHOR_theme', theme);
+  }
+
+  applyTheme(startingTheme);
+  if(themeToggle){
+    themeToggle.addEventListener('click', ()=>{
+      const next = document.body.classList.contains('theme-dark') ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  }
+
+  // ===== SCROLL REVEAL ANIMATION =====
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -60px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('scroll-hidden');
+        
+        // Add stagger animation to cards
+        if (entry.target.classList.contains('products-grid')) {
+          const cards = entry.target.querySelectorAll('.card');
+          cards.forEach((card, i) => {
+            card.classList.add('scroll-visible');
+            card.style.animation = `fadeInUp 0.6s ease-out ${i * 0.1}s forwards`;
+            card.style.opacity = '0';
+          });
+        }
+        // Stagger animation for contact cards
+        else if (entry.target.classList.contains('contact-grid')) {
+          const cards = entry.target.querySelectorAll('.contact-card');
+          cards.forEach((card, i) => {
+            card.classList.add('scroll-visible');
+            card.style.animation = `fadeInUp 0.7s ease-out ${i * 0.15}s forwards`;
+            card.style.opacity = '0';
+          });
+        }
+        // Video carousel
+        else if (entry.target.id === 'videoCarousel') {
+          entry.target.classList.add('scroll-visible-scale');
+          entry.target.style.opacity = '0';
+        }
+        // About section
+        else if (entry.target.id === 'about') {
+          const text = entry.target.querySelector('div');
+          if (text) {
+            text.classList.add('scroll-visible');
+            text.style.opacity = '0';
+          }
+          const heading = entry.target.querySelector('h2');
+          if (heading) {
+            heading.classList.add('scroll-visible-left');
+            heading.style.opacity = '0';
+          }
+        }
+        // General sections
+        else {
+          entry.target.classList.add('scroll-visible');
+          entry.target.style.opacity = '0';
+        }
+        
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Observe all sections
+  document.querySelectorAll('section').forEach(section => {
+    section.classList.add('scroll-hidden');
+    observer.observe(section);
+  });
+
+  // ===== VIDEO CAROUSEL WITH SWIPE =====
+  const defaultProducts = [
+    {id:'1',img:'1.jpg',title:'GERMANY',desc:'100% Premium Player Edition',price:250,
+      sizePrices: { 'M': 250, 'L': 300, 'XL': 550, 'XXL': 900 ,'XXXL': 550 }
+    },
+    {id:'2',img:'2.jpg',title:'BELGIUM',desc:'100% Premium Player Edition',price:420,
+      sizePrices: { 'M': 250, 'L': 300, 'XL': 550, 'XXL': 900 , 'XXXL': 900  }
+    },
+    {id:'3',img:'3.jpg',title:'FRANCE',desc:'100% Premium Player Edition',price:680,
+      sizePrices: { 'M': 250, 'L': 550, 'XL': 900 , 'XXL': 900, 'XXXL': 900  }
+    },
+    {id:'4',img:'4.jpg',title:'ARGENTINA',desc:'100% Premium Player Edition',price:320,
+      sizePrices: { 'M': 250, 'L': 550, 'XL': 900,  'XXL': 900, 'XXXL': 900   }
+    },
+    {id:'5',img:'5.jpg',title:'ENGLAND',desc:'100% Premium Player Edition',price:550,
+      sizePrices: { 'M': 250, 'L': 550, 'XL': 900, 'XXL': 900 , 'XXXL': 900   }
+    },
+    {id:'6z',img:'6.jpg',title:'NETHARLAND',desc:'100% Premium Player Edition',price:550,
+      sizePrices: { 'M': 250, 'L': 550, 'XL': 900, 'XXL': 900 , 'XXXL': 900   }
+    },
+    {id:'7',img:'7.jpg',title:'JAPAN',desc:'100% Premium Player Edition',price:550,
+      sizePrices: { 'M': 250, 'L': 550, 'XL': 900, 'XXL': 900 , 'XXXL': 900  }
+    },
+    {id:'8',img:'8.jpg',title:'MOROCCO',desc:'100% Premium Player Edition',price:550,
+      sizePrices: { 'M': 250, 'L': 550, 'XL': 900, 'XXL': 900 , 'XXXL': 900  }
+    },
+  ];
+
+  let customProducts = JSON.parse(localStorage.getItem('POSHAKH GHOR_custom_products') || '[]');
+  let deletedProducts = JSON.parse(localStorage.getItem('POSHAKH GHOR_deleted_products') || '[]');
+  let outOfStockProducts = JSON.parse(localStorage.getItem('POSHAKH GHOR_outofstock_products') || '[]');
+  let productOffers = JSON.parse(localStorage.getItem('POSHAKH GHOR_product_offers') || '{}');
+  const products = [...defaultProducts, ...customProducts].filter(p => !deletedProducts.includes(p.id));
+
+  // ===== PURCHASE MODAL FUNCTIONS =====
+  let currentPurchaseData = null;
+
+  function openPurchaseModal(product, size, price) {
+    currentPurchaseData = { product, size, price };
+    
+    // Update summary
+    document.getElementById('summaryProduct').innerHTML = `<strong>Product:</strong> ${product.title}`;
+    document.getElementById('summarySize').innerHTML = size ? `<strong>Size:</strong> ${size}` : '';
+    document.getElementById('summaryPrice').innerHTML = `Total: <strong>৳${price}</strong>`;
+    
+    // Show modal
+    document.getElementById('purchaseModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    // Reset form
+    document.getElementById('purchaseForm').reset();
+    document.getElementById('purchaseMessage').style.display = 'none';
+  }
+
+  function closePurchaseModal() {
+    document.getElementById('purchaseModal').classList.remove('active');
+    document.body.style.overflow = 'auto';
+    currentPurchaseData = null;
+  }
+
+  // Modal event listeners
+  document.getElementById('closePurchaseBtn').addEventListener('click', closePurchaseModal);
+  document.getElementById('cancelPurchaseBtn').addEventListener('click', closePurchaseModal);
+  
+  // Close modal on overlay click
+  document.getElementById('purchaseModal').addEventListener('click', (e) => {
+    if (e.target.id === 'purchaseModal') {
+      closePurchaseModal();
+    }
+  });
+
+  // Purchase form submission
+  document.getElementById('purchaseForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    handlePaymentDone();
+  });
+
+  // ===== CHECKOUT MODAL FUNCTIONS (FOR CART) =====
+  let currentCheckoutData = null;
+
+  function openCheckoutModal(items, total) {
+    currentCheckoutData = { items, total };
+    
+    // Update summary with all cart items
+    let summaryHTML = '<strong>Cart Items:</strong><br>';
+    items.forEach(item => {
+      summaryHTML += `${item.title} × ${item.qty} = ৳${item.total}<br>`;
+    });
+    document.getElementById('summaryProduct').innerHTML = summaryHTML;
+    document.getElementById('summarySize').innerHTML = '';
+    document.getElementById('summaryPrice').innerHTML = `<strong>Total: ৳${total}</strong>`;
+    
+    // Show modal
+    document.getElementById('purchaseModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    // Reset form
+    document.getElementById('purchaseForm').reset();
+    document.getElementById('purchaseMessage').style.display = 'none';
+    
+    // Close cart sidebar
+    cartSidebar.classList.remove('open');
+  }
+
+  // Override purchase form for checkout
+  document.getElementById('purchaseForm').addEventListener('submit', function(e) {
+    if (!currentCheckoutData || !currentCheckoutData.items) {
+      // This is a single product purchase - let normal flow continue
+      return;
+    }
+    
+    // This is a cart checkout
+    e.preventDefault();
+    handlePaymentDone();
+  }, true); // Use capture phase to override
+
+  // ===== BKASH PAYMENT INTERFACE LOGIC =====
+  const bkashSection = document.getElementById('bkashPaymentSection');
+  const paymentSelect = document.getElementById('purchasePayment');
+  const bkashAmountEl = document.getElementById('bkashAmount');
+  
+  // Show/hide bKash payment interface based on selection
+  paymentSelect.addEventListener('change', (e) => {
+    const selectedMethod = e.target.value;
+    
+    if (selectedMethod === 'bkash') {
+      // Calculate amount to show
+      let amount = 0;
+      if (currentCheckoutData && currentCheckoutData.items) {
+        // Cart checkout
+        amount = currentCheckoutData.total;
+      } else if (currentPurchaseData) {
+        // Single product purchase
+        amount = currentPurchaseData.price;
+      }
+      
+      bkashAmountEl.textContent = `৳${amount}`;
+      bkashSection.classList.add('show');
+      
+      // Hide submit button and show bKash buttons
+      document.getElementById('submitPurchaseBtn').style.display = 'none';
+      document.getElementById('cancelPurchaseBtn').style.display = 'none';
+    } else {
+      bkashSection.classList.remove('show');
+      document.getElementById('submitPurchaseBtn').style.display = 'block';
+      document.getElementById('cancelPurchaseBtn').style.display = 'block';
+    }
+  });
+  
+  // ===== ALL PAYMENT METHOD INTERFACES =====
+  const paymentMethods = {
+    bkash: { section: 'bkashPaymentSection', amount: 'bkashAmount' },
+    rocket: { section: 'rocketPaymentSection', amount: 'rocketAmount' },
+    nagad: { section: 'nagadPaymentSection', amount: 'nagadAmount' }
+  };
+  
+  // Handle payment method selection
+  paymentSelect.addEventListener('change', (e) => {
+    const selectedMethod = e.target.value;
+    const transactionIdGroup = document.getElementById('transactionIdGroup');
+    const transactionIdInput = document.getElementById('transactionId');
+    
+    // Hide all payment sections
+    Object.values(paymentMethods).forEach(method => {
+      let el = document.getElementById(method.section);
+      if (el) el.classList.remove('show');
+    });
+    
+    // Show/hide transaction ID field based on payment method
+    const methodsRequiringTxnId = ['bkash', 'rocket', 'nagad'];
+    if (methodsRequiringTxnId.includes(selectedMethod)) {
+      transactionIdGroup.style.display = 'block';
+      transactionIdInput.required = true;
+    } else {
+      transactionIdGroup.style.display = 'none';
+      transactionIdInput.required = false;
+      transactionIdInput.value = ''; // Clear value when hidden
+    }
+    
+    // Show selected payment section
+    if (selectedMethod && paymentMethods[selectedMethod]) {
+      const methodConfig = paymentMethods[selectedMethod];
+      
+      // Calculate amount
+      let amount = 0;
+      if (currentCheckoutData && currentCheckoutData.items) {
+        amount = currentCheckoutData.total;
+      } else if (currentPurchaseData) {
+        amount = currentPurchaseData.price;
+      }
+      
+      // Update amount display
+      document.getElementById(methodConfig.amount).textContent = `৳${amount}`;
+      
+      // Show payment interface
+      document.getElementById(methodConfig.section).classList.add('show');
+      
+      // Hide form buttons
+      document.getElementById('submitPurchaseBtn').style.display = 'none';
+      document.getElementById('cancelPurchaseBtn').style.display = 'none';
+    } else {
+      // Show form buttons if no special payment method
+      document.getElementById('submitPurchaseBtn').style.display = 'block';
+      document.getElementById('cancelPurchaseBtn').style.display = 'block';
+    }
+  });
+  
+  // Back buttons - all payment interfaces
+  document.querySelectorAll('.payment-back').forEach(btn => {
+    btn.addEventListener('click', () => {
+      paymentSelect.value = '';
+      Object.values(paymentMethods).forEach(method => {
+        document.getElementById(method.section).classList.remove('show');
+      });
+      document.getElementById('submitPurchaseBtn').style.display = 'block';
+      document.getElementById('cancelPurchaseBtn').style.display = 'block';
+    });
+  });
+  
+  // bKash back button handler
+  document.getElementById('backFromBkash').addEventListener('click', () => {
+    paymentSelect.value = '';
+    document.getElementById('bkashPaymentSection').classList.remove('show');
+    document.getElementById('submitPurchaseBtn').style.display = 'block';
+    document.getElementById('cancelPurchaseBtn').style.display = 'block';
+  });
+  
+  // Confirm buttons - all payment interfaces
+  document.querySelectorAll('.payment-confirm').forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Handle payment done
+      handlePaymentDone();
+    });
+  });
+  
+  // Function to handle payment completion
+  function handlePaymentDone() {
+    // Get form data
+    const name = document.getElementById('purchaseName').value;
+    const email = document.getElementById('purchaseEmail').value;
+    const phone = document.getElementById('purchasePhone').value;
+    const address = document.getElementById('purchaseAddress').value;
+    const paymentMethod = document.getElementById('purchasePayment').value;
+    const transactionId = document.getElementById('transactionId').value;
+    
+    // Validate
+    if (!name || !email || !phone || !address || !paymentMethod) {
+      const messageEl = document.getElementById('purchaseMessage');
+      messageEl.className = 'form-message error';
+      messageEl.innerHTML = '✗ Please fill all required fields';
+      messageEl.style.display = 'block';
+      return;
+    }
+
+    // Validate transaction ID for online payment methods
+    const methodsRequiringTxnId = ['bkash', 'rocket', 'nagad'];
+    if (methodsRequiringTxnId.includes(paymentMethod) && !transactionId) {
+      const messageEl = document.getElementById('purchaseMessage');
+      messageEl.className = 'form-message error';
+      messageEl.innerHTML = '✗ Please enter your Transaction ID';
+      messageEl.style.display = 'block';
+      return;
+    }
+    
+    // Build order list
+    let orderList = '🛍️ *NEW ORDER - POSHAKH Ghor*\n\n';
+    orderList += '📦 *Order Details:*\n';
+    orderList += '━━━━━━━━━━━━━━━━━━━━\n\n';
+    
+    let totalAmount = 0;
+    
+    // Check if cart checkout or single purchase
+    if (currentCheckoutData && currentCheckoutData.items) {
+      // Cart - multiple items
+      currentCheckoutData.items.forEach((item, idx) => {
+        orderList += `${idx + 1}. *${item.title}*\n`;
+        orderList += `   Quantity: ${item.qty}\n`;
+        orderList += `   Unit Price: ৳${item.unitPrice}\n`;
+        orderList += `   Subtotal: ৳${item.total}\n\n`;
+        totalAmount += item.total;
+      });
+    } else if (currentPurchaseData) {
+      // Single product
+      const sizeText = currentPurchaseData.size ? ` (${currentPurchaseData.size})` : '';
+      orderList += `1. *${currentPurchaseData.product.title}${sizeText}*\n`;
+      orderList += `   Quantity: 1\n`;
+      orderList += `   Price: ৳${currentPurchaseData.price}\n\n`;
+      totalAmount = currentPurchaseData.price;
+    }
+    
+    orderList += '━━━━━━━━━━━━━━━━━━━━\n';
+    orderList += `💰 *Total Amount: ৳${totalAmount}*\n\n`;
+    
+    // Payment info
+    const paymentNames = {
+      'bkash': 'bKash', 'rocket': 'Rocket', 'nagad': 'Nagad',
+      'cash-on-delivery': 'COD'
+    };
+    orderList += `💳 *Payment Method:* ${paymentNames[paymentMethod] || paymentMethod}\n`;
+    if (transactionId) orderList += `🔢 *Transaction ID:* ${transactionId}\n`;
+    orderList += '\n';
+    
+    // Customer info
+    orderList += '👤 *Customer Information:*\n';
+    orderList += `Name: ${name}\n`;
+    orderList += `Email: ${email}\n`;
+    orderList += `Phone: ${phone}\n\n`;
+    
+    // Delivery address
+    orderList += '📍 *Delivery Address:*\n';
+    orderList += `${address}\n\n`;
+    orderList += '━━━━━━━━━━━━━━━━━━━━\n';
+    orderList += 'Thank you for ordering! 🎉';
+    
+    // Send order to Discord Webhook
+    const discordWebhookUrl = 'https://discord.com/api/webhooks/1513161262882623488/T-tsdCSA9-LTSIFhWt9oSf1P3H9HfCufTxNWXAoNRnitm0AMmvif6xm3Qv6ZfL2QQvo_';
+    
+    fetch(discordWebhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ content: orderList })
+    })
+    .then(response => {
+      if (response.ok) {
+        console.log('✓ Order sent to Discord successfully');
+      } else {
+        console.error('✗ Failed to send order to Discord');
+      }
+    })
+    .catch(error => {
+      console.error('✗ Error sending order to Discord:', error);
+    });
+    
+    // Clear cart if checkout
+    if (currentCheckoutData && currentCheckoutData.items) {
+      for (let key in cart) delete cart[key];
+      saveCart();
+      renderCart();
+    }
+    
+    // Close modal
+    closePurchaseModal();
+    
+    // Show success popup immediately
+    const overlay = document.getElementById('orderProgressOverlay');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // build product cards
+  const grid = document.getElementById('productsGrid');
+  let productIndex = 0;
+  products.forEach(p=>{
+    const card = document.createElement('div'); card.className='card';
+    const isOOS = outOfStockProducts.includes(p.id);
+    
+    // load first 4 quickly, lazy load rest
+    const isPriority = productIndex < 4;
+    const imgLoadingAttr = isPriority ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+
+    // build size selector if product defines size prices
+    let sizeHtml = '';
+    let basePrice = p.price;
+    if(p.sizePrices){
+      const sizes = Object.keys(p.sizePrices);
+      const defaultSize = sizes[0];
+      basePrice = p.sizePrices[defaultSize];
+      sizeHtml = '<div class="size-selector">' + sizes.map(s=>`<button class="size-btn" data-size="${s}">${s}</button>`).join('') + '</div>';
+    }
+
+    const discount = productOffers[p.id] || 0;
+    let priceHtml = '';
+    if(discount > 0) {
+      const discountedPrice = Math.round(basePrice * (1 - discount/100));
+      priceHtml = `<div class="display-price">
+                    <span style="text-decoration:line-through;color:var(--muted);font-size:12px;margin-right:6px">৳${basePrice}</span>
+                    <span style="color:#ff6b81">৳${discountedPrice}</span>
+                    <span style="font-size:10px;background:#ff6b81;color:#fff;padding:2px 4px;border-radius:4px;margin-left:4px">${discount}% OFF</span>
+                  </div>`;
+    } else {
+      priceHtml = `<div class="display-price">৳${basePrice}</div>`;
+    }
+
+    let actionHtml = '';
+    if (isOOS) {
+      actionHtml = `<div style="color:#d63a52; font-weight:800; font-size:14px; background:rgba(255,107,129,0.1); padding:6px 10px; border-radius:8px;">Out of Stock</div>`;
+      sizeHtml = ''; // hide sizes if out of stock
+    } else {
+      actionHtml = `
+        <div style="display:flex;gap:8px;align-items:stretch;width:100%;">
+          <button class="add-btn" data-id="${p.id}" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 4px;font-size:clamp(11px, 3.5vw, 13px);line-height:1.2;">Add to Cart</button>
+          <button class="buy-btn" data-id="${p.id}" aria-label="Buy now" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 4px;font-size:clamp(11px, 3.5vw, 13px);line-height:1.2;">Buy Now</button>
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <div style="position:relative">
+        <img src="${p.img}" alt="${p.title}" ${imgLoadingAttr} style="${isOOS ? 'opacity:0.5; filter:grayscale(90%)' : ''}"/>
+        ${isOOS ? '<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.75); color:white; padding:6px 12px; border-radius:6px; font-weight:700; font-size:13px; letter-spacing:1px; white-space:nowrap;">SOLD OUT</div>' : ''}
+      </div>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="price-row">
+        ${priceHtml}
+        ${actionHtml}
+      </div>
+      ${sizeHtml}
+    `;
+    grid.appendChild(card);
+    productIndex++;
+    // mark first size active if present
+    if(p.sizePrices){
+      const btn = card.querySelector('.size-btn'); if(btn) btn.classList.add('active');
+    }
+  });
+
+  // CART logic
+  const cart = JSON.parse(localStorage.getItem('replica_cart')||'{}');
+  function saveCart(){ localStorage.setItem('replica_cart', JSON.stringify(cart)); }
+  function updateCartCount(){
+    const count = Object.values(cart).reduce((s,i)=>s+i.qty,0);
+    document.getElementById('cartCount').textContent = count;
+  }
+  function renderCart(){
+    const list = document.getElementById('cartItemsList'); list.innerHTML='';
+    let total = 0;
+    for(const [key,item] of Object.entries(cart)){
+      // key may be composite like "id::size" when size selected
+      let id = key; let size = null;
+      if(key.includes('::')){ [id,size] = key.split('::'); }
+      const prod = products.find(p=>p.id===id);
+      if(!prod) continue;
+      let unitPrice = (size && prod.sizePrices && prod.sizePrices[size]) ? prod.sizePrices[size] : prod.price;
+      const discount = productOffers[prod.id] || 0;
+      if (discount > 0) {
+        unitPrice = Math.round(unitPrice * (1 - discount/100));
+      }
+      const title = size ? `${prod.title} (${size})` : prod.title;
+      const div = document.createElement('div'); div.className='cart-item';
+      div.innerHTML = `
+        <img src="${prod.img}" alt="${prod.title}"/>
+        <div class="meta">
+          <div style="font-weight:700">${title}</div>
+          <div style="color:var(--muted)">৳${unitPrice} × ${item.qty}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button data-action="inc" data-id="${key}" style="border-radius:8px;padding:6px">+</button>
+          <button data-action="dec" data-id="${key}" style="border-radius:8px;padding:6px">−</button>
+        </div>`;
+      list.appendChild(div);
+      total += unitPrice * item.qty;
+    }
+    document.getElementById('cartTotal').textContent = '৳' + total;
+    updateCartCount();
+  }
+
+  // init
+  renderCart();
+
+  // SEARCH functionality
+  const searchInput = document.getElementById('searchInput');
+  const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+  if(mobileSearchBtn){
+    mobileSearchBtn.addEventListener('click', ()=>{
+      document.body.classList.toggle('mobile-search-open');
+      if(document.body.classList.contains('mobile-search-open')){
+        searchInput?.focus();
+      } else {
+        searchInput?.blur();
+      }
+    });
+  }
+  searchInput.addEventListener('input', (e)=>{
+    const query = e.target.value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card=>{
+      const title = card.querySelector('h3').textContent.toLowerCase();
+      const desc = card.querySelector('p').textContent.toLowerCase();
+      const match = title.includes(query) || desc.includes(query);
+      card.style.display = query === '' || match ? 'flex' : 'none';
+    });
+    // show a message if no results
+    const visibleCards = Array.from(cards).filter(c=>c.style.display !== 'none').length;
+    const grid = document.getElementById('productsGrid');
+    let noResults = grid.querySelector('.no-results');
+    if(visibleCards === 0 && query !== ''){
+      if(!noResults){
+        noResults = document.createElement('div');
+        noResults.className = 'no-results';
+        noResults.textContent = 'No products found';
+        noResults.style.cssText = 'grid-column:1/-1;text-align:center;padding:40px 20px;color:rgba(255,255,255,0.7);font-size:18px';
+        grid.appendChild(noResults);
+      }
+    } else if(noResults){
+      noResults.remove();
+    }
+  });
+
+  document.body.addEventListener('click', (e)=>{
+    // size selection buttons
+    if(e.target.matches('.size-btn')){
+      const btn = e.target; const card = btn.closest('.card');
+      if(!card) return;
+      card.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      // update price display
+      const pid = card.querySelector('.add-btn')?.dataset.id;
+      if(pid){
+        const prod = products.find(p=>p.id===pid);
+        if(prod && prod.sizePrices){
+          const price = prod.sizePrices[btn.dataset.size];
+          const discount = productOffers[prod.id] || 0;
+          const priceEl = card.querySelector('.display-price');
+          if(priceEl) {
+            if(discount > 0) {
+              const discountedPrice = Math.round(price * (1 - discount/100));
+              priceEl.innerHTML = `
+                    <span style="text-decoration:line-through;color:var(--muted);font-size:12px;margin-right:6px">৳${price}</span>
+                    <span style="color:#ff6b81">৳${discountedPrice}</span>
+                    <span style="font-size:10px;background:#ff6b81;color:#fff;padding:2px 4px;border-radius:4px;margin-left:4px">${discount}% OFF</span>
+                  `;
+            } else {
+              priceEl.innerHTML = '৳' + price;
+            }
+          }
+        }
+      }
+      return;
+    }
+
+    // Add to cart (supports size if selected)
+    if(e.target.matches('.add-btn')){
+      const id = e.target.dataset.id;
+      const card = e.target.closest('.card');
+      const sizeBtn = card ? card.querySelector('.size-btn.active') : null;
+      const size = sizeBtn ? sizeBtn.dataset.size : null;
+      const key = size ? `${id}::${size}` : id;
+      cart[key] = cart[key] || {qty:0}; cart[key].qty += 1; saveCart(); renderCart();
+      // small visual feedback
+      e.target.textContent='Added ✓'; setTimeout(()=>e.target.textContent='Add to Cart',900);
+      return;
+    }
+
+    // Buy now for single product (uses selected size if present)
+    if(e.target.matches('.buy-btn')){
+      const id = e.target.dataset.id;
+      const card = e.target.closest('.card');
+      const sizeBtn = card ? card.querySelector('.size-btn.active') : null;
+      const size = sizeBtn ? sizeBtn.dataset.size : null;
+      const prod = products.find(p=>p.id===id);
+      if(prod){
+        let unitPrice = (size && prod.sizePrices && prod.sizePrices[size]) ? prod.sizePrices[size] : prod.price;
+        const discount = productOffers[prod.id] || 0;
+        if(discount > 0) {
+          unitPrice = Math.round(unitPrice * (1 - discount/100));
+        }
+        openPurchaseModal(prod, size, unitPrice);
+      }
+      return;
+    }
+
+    // cart item increment/decrement (data-id may be composite key)
+    if(e.target.closest('[data-action]')){
+      const el = e.target.closest('[data-action]'); const idKey = el.dataset.id; const a = el.dataset.action;
+      if(!cart[idKey]) return;
+      if(a==='inc'){ cart[idKey].qty++; }
+      if(a==='dec'){ cart[idKey].qty--; if(cart[idKey].qty<=0) delete cart[idKey]; }
+      saveCart(); renderCart();
+      return;
+    }
+  });
+
+  // sidebar toggle
+  const cartSidebar = document.getElementById('cartSidebar');
+  const cartToggle = document.getElementById('cartToggle');
+  cartToggle.addEventListener('click', ()=>{ cartSidebar.classList.toggle('open'); cartSidebar.setAttribute('aria-hidden', !cartSidebar.classList.contains('open')) });
+
+  // checkout behaviour: open WhatsApp with order summary (Buy Now)
+  document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+    const entries = Object.entries(cart);
+    if(entries.length===0){ alert('Your cart is empty.'); return; }
+    
+    // Calculate total and prepare items list
+    const items = entries.map(([key,item])=>{
+      let id = key; let size = null;
+      if(key.includes('::')) [id,size] = key.split('::');
+      const p = products.find(x=>x.id===id);
+      const unitPrice = (size && p && p.sizePrices && p.sizePrices[size]) ? p.sizePrices[size] : (p ? p.price : 0);
+      const title = p ? (size ? `${p.title} (${size})` : p.title) : id;
+      return {title, qty: item.qty, unitPrice, total: unitPrice * item.qty};
+    });
+    
+    const total = items.reduce((sum, item) => sum + item.total, 0);
+    
+    // Open checkout modal
+    openCheckoutModal(items, total);
+  });
+
+  // NAV smooth scrolling
+  document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{ e.preventDefault(); const t=document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}) });
+  });
+
+  // WhatsApp link (open chat to shop number)
+  const waPhone='+8801572919042'; // without +
+  document.getElementById('sendWA').addEventListener('click', ()=>{
+    const email = document.getElementById('cemail').value || '';
+    const msg = document.getElementById('cmessage').value || '';
+    const waText = encodeURIComponent(`Message from ${email}\n\n${msg}`);
+    window.open(`https://wa.me/${waPhone}?text=${waText}`, '_blank');
+  });
+
+  // Contact form submit -> mailto
+  document.getElementById('contactForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const email = document.getElementById('cemail').value;
+    const msg = document.getElementById('cmessage').value;
+    const body = encodeURIComponent(`Email: ${email}\n\n${msg}`);
+    window.location.href = `mailto:contact@replicaandrepo.com?subject=Message%20from%20website&body=${body}`;
+  });
+
+  // VIDEO carousel
+  const track = document.getElementById('videoTrack');
+  let currentIndex=0;
+  const videos = Array.from(document.querySelectorAll('.video-card video'));
+  function showIndex(idx){
+    currentIndex = (idx + videos.length) % videos.length;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    // pause others
+    videos.forEach((v,i)=>{ if(i===currentIndex){ v.play().catch(()=>{}); } else { v.pause(); v.currentTime=0; } });
+  }
+  document.getElementById('prevBtn').addEventListener('click', ()=>showIndex(currentIndex-1));
+  document.getElementById('nextBtn').addEventListener('click', ()=>showIndex(currentIndex+1));
+  // autoplay interval
+  let carouselTimer = setInterval(()=> showIndex(currentIndex+1), 5000);
+  // pause on hover
+  document.getElementById('videoCarousel').addEventListener('mouseover', ()=>clearInterval(carouselTimer));
+  document.getElementById('videoCarousel').addEventListener('mouseout', ()=>{ clearInterval(carouselTimer); carouselTimer = setInterval(()=> showIndex(currentIndex+1), 5000); });
+  
+  // ===== ENHANCED TOUCH SWIPE DETECTION =====
+  let startX=0; 
+  let isTouching=false;
+  let isDragging=false;
+  const carouselEl = document.getElementById('videoCarousel');
+  
+  carouselEl.addEventListener('touchstart', e=>{ 
+    isTouching=true; 
+    isDragging=false;
+    startX = e.touches[0].clientX; 
+    clearInterval(carouselTimer); 
+  });
+  
+  carouselEl.addEventListener('touchmove', e=>{ 
+    if(!isTouching) return; 
+    isDragging=true;
+    const dx = e.touches[0].clientX - startX; 
+    track.style.transform = `translateX(calc(-${currentIndex * 100}% + ${dx}px))`;
+  });
+  
+  carouselEl.addEventListener('touchend', e=>{ 
+    isTouching=false; 
+    const dx = (e.changedTouches[0].clientX - startX); 
+    
+    // Swipe threshold for better UX
+    const swipeThreshold = 60;
+    if(dx > swipeThreshold) {
+      showIndex(currentIndex-1);
+    } else if(dx < -swipeThreshold) {
+      showIndex(currentIndex+1);
+    } else {
+      showIndex(currentIndex);
+    }
+    
+    carouselTimer = setInterval(()=> showIndex(currentIndex+1), 5000); 
+  });
+
+  // ===== MOUSE DRAG SWIPE (DESKTOP) =====
+  let isMouseDown = false;
+  let mouseStartX = 0;
+  
+  carouselEl.addEventListener('mousedown', (e) => {
+    isMouseDown = true;
+    mouseStartX = e.clientX;
+    clearInterval(carouselTimer);
+    carouselEl.style.cursor = 'grabbing';
+  });
+  
+  carouselEl.addEventListener('mousemove', (e) => {
+    if (!isMouseDown) return;
+    const dx = e.clientX - mouseStartX;
+    track.style.transform = `translateX(calc(-${currentIndex * 100}% + ${dx}px))`;
+  });
+  
+  carouselEl.addEventListener('mouseup', (e) => {
+    if (!isMouseDown) return;
+    isMouseDown = false;
+    carouselEl.style.cursor = 'grab';
+    const dx = e.clientX - mouseStartX;
+    
+    const swipeThreshold = 60;
+    if(dx > swipeThreshold) {
+      showIndex(currentIndex-1);
+    } else if(dx < -swipeThreshold) {
+      showIndex(currentIndex+1);
+    } else {
+      showIndex(currentIndex);
+    }
+    
+    carouselTimer = setInterval(()=> showIndex(currentIndex+1), 5000);
+  });
+  
+  carouselEl.addEventListener('mouseleave', () => {
+    if (isMouseDown) {
+      isMouseDown = false;
+      carouselEl.style.cursor = 'grab';
+      showIndex(currentIndex);
+      carouselTimer = setInterval(()=> showIndex(currentIndex+1), 5000);
+    }
+  });
+
+  // initial
+  showIndex(0);
+
+  // make sure video elements are muted to allow autoplay in many browsers
+  videos.forEach(v=>{ v.muted=true; v.playsInline=true; });
+  
+  // friendly accessibility: close cart with ESC
+  document.addEventListener('keydown', (e)=>{ 
+    if(e.key==='Escape'){ 
+      cartSidebar.classList.remove('open'); 
+      closeAdminLogin();
+      closeAdminProduct();
+    } 
+  });
+
+  // Admin Logic
+  const adminLoginLink = document.getElementById('adminLoginLink');
+  const adminLoginModal = document.getElementById('adminLoginModal');
+  const closeAdminLoginBtn = document.getElementById('closeAdminLoginBtn');
+  const adminLoginForm = document.getElementById('adminLoginForm');
+  const adminError = document.getElementById('adminError');
+
+  const adminProductModal = document.getElementById('adminProductModal');
+  const closeAdminProductBtn = document.getElementById('closeAdminProductBtn');
+  const adminProductForm = document.getElementById('adminProductForm');
+
+  function closeAdminLogin() { adminLoginModal.classList.remove('active'); adminError.style.display = 'none'; }
+  function closeAdminProduct() { adminProductModal.classList.remove('active'); }
+
+  adminLoginLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    adminLoginModal.classList.add('active');
+  });
+
+  closeAdminLoginBtn.addEventListener('click', closeAdminLogin);
+  closeAdminProductBtn.addEventListener('click', closeAdminProduct);
+
+  adminLoginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const u = document.getElementById('adminUser').value;
+    const p = document.getElementById('adminPass').value;
+    if(u === 'youradmin' && p === '@rtr333@') {
+      closeAdminLogin();
+      renderAdminProductList();
+      adminProductModal.classList.add('active');
+    } else {
+      adminError.style.display = 'block';
+    }
+  });
+
+  function renderAdminProductList() {
+    const listContainer = document.getElementById('adminManageProductList');
+    listContainer.innerHTML = '';
+    if(products.length === 0) {
+      listContainer.innerHTML = '<p style="color:var(--muted)">No products found.</p>';
+      return;
+    }
+    products.forEach(p => {
+      const isOOS = outOfStockProducts.includes(p.id);
+      const oosBtnText = isOOS ? 'Set In Stock' : 'Set Out of Stock';
+      const oosBtnColor = isOOS ? '#8fd3c7' : '#ffc107'; // green vs warning orange
+      
+      const item = document.createElement('div');
+      item.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); flex-wrap:wrap; gap:8px;';
+      item.innerHTML = `
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="${p.img}" alt="${p.title}" style="width:40px; height:40px; object-fit:cover; border-radius:6px; ${isOOS ? 'filter:grayscale(100%)' : ''}">
+          <span style="font-weight:600; font-size:14px;">${p.title} ${isOOS ? '<span style="color:#d63a52; font-size:12px; font-weight:bold; margin-left:6px;">(OOS)</span>' : ''}</span>
+        </div>
+        <div style="display:flex; gap: 8px;">
+          <button style="padding: 6px 12px; border-radius: 6px; border:none; cursor:pointer; background:#5cb85c; color:#fff; font-weight:600;" onclick="setOffer('${p.id}')">Offer</button>
+          <button style="padding: 6px 12px; border-radius: 6px; border:none; cursor:pointer; background:${oosBtnColor}; color:#222; font-weight:600;" onclick="toggleStock('${p.id}')">${oosBtnText}</button>
+          <button class="btn-cancel-purchase" style="padding: 6px 12px; border-radius: 6px; border:none; cursor:pointer;" onclick="deleteProduct('${p.id}')">Delete</button>
+        </div>
+      `;
+      listContainer.appendChild(item);
+    });
+  }
+
+  window.toggleStock = function(productId) {
+    let oos = JSON.parse(localStorage.getItem('POSHAKH GHOR_outofstock_products') || '[]');
+    if (oos.includes(productId)) {
+      oos = oos.filter(id => id !== productId); // Remove from OOS (Set In Stock)
+    } else {
+      oos.push(productId); // Add to OOS
+    }
+    localStorage.setItem('POSHAKH GHOR_outofstock_products', JSON.stringify(oos));
+    window.location.reload();
+  };
+
+  window.deleteProduct = function(productId) {
+    if(confirm('Are you sure you want to delete this product?')) {
+      // Record as deleted
+      let del = JSON.parse(localStorage.getItem('POSHAKH GHOR_deleted_products') || '[]');
+      if(!del.includes(productId)) {
+        del.push(productId);
+        localStorage.setItem('POSHAKH GHOR_deleted_products', JSON.stringify(del));
+      }
+      window.location.reload();
+    }
+  };
+
+  window.setOffer = function(productId) {
+    const amount = prompt("Enter discount percentage (e.g. 10 for 10% off). Enter 0 to remove offer:", "0");
+    if(amount !== null) {
+      const discount = parseInt(amount);
+      if(isNaN(discount) || discount < 0 || discount > 100) {
+        alert("Please enter a valid percentage between 0 and 100");
+        return;
+      }
+      let offers = JSON.parse(localStorage.getItem('POSHAKH GHOR_product_offers') || '{}');
+      if(discount === 0) {
+        delete offers[productId];
+      } else {
+        offers[productId] = discount;
+      }
+      localStorage.setItem('POSHAKH GHOR_product_offers', JSON.stringify(offers));
+      window.location.reload();
+    }
+  };
+
+  adminProductForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const fileInput = document.getElementById('newProdImg');
+    const file = fileInput.files[0];
+    
+    if (!file) {
+      alert("Please upload a product photo");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const base64Img = event.target.result;
+      const price6 = Number(document.getElementById('newProdPrice6').value);
+      const price15 = Number(document.getElementById('newProdPrice15').value);
+      const price30 = Number(document.getElementById('newProdPrice30').value);
+
+      const newProd = {
+        id: 'prod_' + Date.now(),
+        title: document.getElementById('newProdTitle').value,
+        desc: document.getElementById('newProdDesc').value,
+        price: price6, // Base fallback
+        sizePrices: { '6ml': price6, '15ml': price15, '30ml': price30 },
+        img: base64Img,
+      };
+      
+      // Save to localStorage
+      const saved = JSON.parse(localStorage.getItem('POSHAKH GHOR_custom_products') || '[]');
+      saved.push(newProd);
+      localStorage.setItem('POSHAKH GHOR_custom_products', JSON.stringify(saved));
+      
+      // Refresh page to see new product
+      window.location.reload();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  </script>
+</body>
+</html>
